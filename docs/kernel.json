@@ -1,0 +1,1123 @@
+[
+  {
+    "id": "assembly",
+    "arm": "kernel",
+    "promptHash": "1e3c645b9db946dab2e02deb0618506ea87c6c3761f8c2fb62e3c191ab450b1a",
+    "ms": 1329,
+    "input": 438,
+    "output": 186,
+    "hit": 128,
+    "finish": "stop",
+    "rules": "function rules(){return {kind:'slots',sense:'max',init:[0,0,0],patterns:['AAA'],step(r,c,w,last,hit){let[ab,ba,aaa]=r;if(last==='B'&&c==='C')return null;let nab=ab,nba=ba,naaa=aaa;if(last==='A'&&c==='B')nab=1;if(last==='B'&&c==='A')nba=1;if(hit('AAA'))naaa=1;let s=w;if(last!==''&&last!==c)s+=3;if(hit('AAA'))s+=5;return[[nab,nba,naaa],s];},accept(r,last){return r[0]===1&&r[1]===1;}};}",
+    "codeHash": "d3afae6b56e412408e944252f7bfc9a027ab2f2048aea577601c6ab04db9d780",
+    "failures": []
+  },
+  {
+    "id": "balance",
+    "arm": "kernel",
+    "promptHash": "6e7798a1db1a931b0591bb66befaf6094b3759c306e02d5610b029bba0c76e46",
+    "ms": 1253,
+    "input": 449,
+    "output": 197,
+    "hit": 128,
+    "finish": "stop",
+    "rules": "function rules(){return {kind:'graph',sense:'max',init:[0,0,0,0],patterns:['AB','BC','ABA','CBC'],step(r,c,w,last,hit){let [ab,bc,aba,cbc]=r;if(c==='C'&&last==='C')return null;let nab=ab+(hit('AB')?1:0);let nbc=bc+(hit('BC')?1:0);let naba=aba+(hit('ABA')?1:0);let ncbc=cbc+(hit('CBC')?1:0);let score=w+5*(hit('ABA')?1:0)+2*(hit('CBC')?1:0);return [[nab,nbc,naba,ncbc],score];},accept(r,last){let [ab,bc]=r;return ab===bc&&ab>=1;}};}",
+    "codeHash": "d3d97a8f2b8640cd66f8567320b31ae23c1e5665eb869d1af31fa59a92206d12",
+    "failures": [
+      [
+        0,
+        "invalid output"
+      ],
+      [
+        1,
+        "invalid output"
+      ],
+      [
+        2,
+        "invalid output"
+      ],
+      [
+        3,
+        "invalid output"
+      ],
+      [
+        4,
+        "invalid output"
+      ],
+      [
+        5,
+        "invalid output"
+      ],
+      [
+        6,
+        "invalid output"
+      ],
+      [
+        7,
+        "invalid output"
+      ],
+      [
+        8,
+        "invalid output"
+      ],
+      [
+        9,
+        "invalid output"
+      ],
+      [
+        10,
+        "invalid output"
+      ],
+      [
+        11,
+        "invalid output"
+      ],
+      [
+        12,
+        "invalid output"
+      ],
+      [
+        13,
+        "invalid output"
+      ],
+      [
+        14,
+        "invalid output"
+      ],
+      [
+        15,
+        "invalid output"
+      ],
+      [
+        16,
+        "invalid output"
+      ],
+      [
+        17,
+        "invalid output"
+      ],
+      [
+        18,
+        "invalid output"
+      ],
+      [
+        19,
+        "invalid output"
+      ],
+      [
+        20,
+        "invalid output"
+      ],
+      [
+        21,
+        "invalid output"
+      ],
+      [
+        22,
+        "invalid output"
+      ],
+      [
+        23,
+        "invalid output"
+      ],
+      [
+        24,
+        "invalid output"
+      ],
+      [
+        25,
+        "invalid output"
+      ],
+      [
+        26,
+        "invalid output"
+      ],
+      [
+        27,
+        "invalid output"
+      ],
+      [
+        28,
+        "invalid output"
+      ],
+      [
+        29,
+        "invalid output"
+      ],
+      [
+        30,
+        "invalid output"
+      ],
+      [
+        31,
+        "invalid output"
+      ],
+      [
+        32,
+        "invalid output"
+      ],
+      [
+        33,
+        "invalid output"
+      ],
+      [
+        34,
+        "invalid output"
+      ],
+      [
+        35,
+        "invalid output"
+      ],
+      [
+        36,
+        "invalid output"
+      ],
+      [
+        37,
+        "invalid output"
+      ]
+    ]
+  },
+  {
+    "id": "checksum",
+    "arm": "kernel",
+    "promptHash": "9bbdec10de8df42bf94fad3095eb6d198025f608fc406be35d2b9c84f29368ce",
+    "ms": 1023,
+    "input": 470,
+    "output": 135,
+    "hit": 128,
+    "finish": "stop",
+    "rules": "function rules(){return {kind:'graph',sense:'max',init:[0,''],patterns:['ABC','BCA'],step(r,c,w,last){let [cs,prev]=r;if(c==='A'&&prev==='A')return null;let m=c==='A'?1:c==='B'?2:3;let ncs=(2*cs+m)%5;let sc=w;if(c==='A'&&prev==='B'&&last===''){}return [[ncs,c],sc];},accept(r){return r[0]===2;}};}",
+    "codeHash": "f019bcf2c087f27d2389860bbddd438ea767ddb86e4458fba10545542d54685f",
+    "failures": [
+      [
+        0,
+        "invalid output"
+      ],
+      [
+        1,
+        "invalid output"
+      ],
+      [
+        2,
+        "invalid output"
+      ],
+      [
+        3,
+        "invalid output"
+      ],
+      [
+        4,
+        "invalid output"
+      ],
+      [
+        5,
+        "invalid output"
+      ],
+      [
+        6,
+        "invalid output"
+      ],
+      [
+        7,
+        "invalid output"
+      ],
+      [
+        8,
+        "invalid output"
+      ],
+      [
+        9,
+        "invalid output"
+      ],
+      [
+        10,
+        "invalid output"
+      ],
+      [
+        11,
+        "invalid output"
+      ],
+      [
+        12,
+        "invalid output"
+      ],
+      [
+        13,
+        "invalid output"
+      ],
+      [
+        14,
+        "invalid output"
+      ],
+      [
+        15,
+        "invalid output"
+      ],
+      [
+        16,
+        "invalid output"
+      ],
+      [
+        17,
+        "invalid output"
+      ],
+      [
+        18,
+        "invalid output"
+      ],
+      [
+        19,
+        "invalid output"
+      ],
+      [
+        20,
+        "invalid output"
+      ],
+      [
+        21,
+        "invalid output"
+      ],
+      [
+        22,
+        "invalid output"
+      ],
+      [
+        23,
+        "invalid output"
+      ],
+      [
+        24,
+        "invalid output"
+      ],
+      [
+        25,
+        "invalid output"
+      ],
+      [
+        26,
+        "invalid output"
+      ],
+      [
+        27,
+        "invalid output"
+      ],
+      [
+        28,
+        "invalid output"
+      ],
+      [
+        29,
+        "invalid output"
+      ],
+      [
+        30,
+        "invalid output"
+      ],
+      [
+        31,
+        "invalid output"
+      ],
+      [
+        32,
+        "invalid output"
+      ],
+      [
+        33,
+        "invalid output"
+      ],
+      [
+        34,
+        "invalid output"
+      ],
+      [
+        35,
+        "invalid output"
+      ],
+      [
+        36,
+        "invalid output"
+      ],
+      [
+        37,
+        "invalid output"
+      ]
+    ]
+  },
+  {
+    "id": "cooldown",
+    "arm": "kernel",
+    "promptHash": "d78a997327a55383513369fac8830bed09b404926cda5aa0468d55a31bb2edcc",
+    "ms": 1687,
+    "input": 444,
+    "output": 308,
+    "hit": 128,
+    "finish": "stop",
+    "rules": "function rules(){return {kind:'slots',sense:'min',init:[0,0,0,0],patterns:['ABC'],step(r,c,w,last,hit){\nlet [ab,cs,lastC,last2C]=r;\n// cs: 0=no C in last 2, 1=C at distance 1, 2=C at distance 2\n// lastC: 1 if last was C, 0 otherwise\n// last2C: 1 if second-last was C, 0 otherwise\n// ab: parity of AB occurrences (0 even, 1 odd)\nlet nab=ab;\nif(last==='A'&&c==='B') nab=1-ab;\nlet ncs=0;\nif(c==='C'){\n  if(lastC===1||last2C===1) return null;\n  ncs=1;\n}else{\n  if(lastC===1) ncs=2;\n  else if(last2C===1) ncs=1;\n  else ncs=0;\n}\nlet nlastC=(c==='C')?1:0;\nlet nlast2C=lastC;\nlet score=w;\nif(hit('BAA')) score-=4;\nif(hit('AAB')) score+=6;\nreturn [[nab,ncs,nlastC,nlast2C],score];\n},accept(r,last){return r[0]===1;}};}",
+    "codeHash": "daaf7463e9f30ac454211b6345b99f46e1a80f152017f2039f08d9d768824233",
+    "failures": [
+      [
+        1,
+        "invalid output"
+      ],
+      [
+        2,
+        "invalid output"
+      ],
+      [
+        3,
+        "invalid output"
+      ],
+      [
+        4,
+        "invalid output"
+      ],
+      [
+        5,
+        "invalid output"
+      ],
+      [
+        6,
+        "invalid output"
+      ],
+      [
+        7,
+        "invalid output"
+      ],
+      [
+        8,
+        "invalid output"
+      ],
+      [
+        9,
+        "invalid output"
+      ],
+      [
+        10,
+        "invalid output"
+      ],
+      [
+        11,
+        "invalid output"
+      ],
+      [
+        12,
+        "invalid output"
+      ],
+      [
+        13,
+        "invalid output"
+      ],
+      [
+        14,
+        "invalid output"
+      ],
+      [
+        15,
+        "invalid output"
+      ],
+      [
+        16,
+        "invalid output"
+      ],
+      [
+        17,
+        "invalid output"
+      ],
+      [
+        18,
+        "invalid output"
+      ],
+      [
+        19,
+        "invalid output"
+      ],
+      [
+        20,
+        "invalid output"
+      ],
+      [
+        21,
+        "invalid output"
+      ],
+      [
+        22,
+        "invalid output"
+      ],
+      [
+        23,
+        "invalid output"
+      ],
+      [
+        24,
+        "invalid output"
+      ],
+      [
+        25,
+        "invalid output"
+      ],
+      [
+        26,
+        "invalid output"
+      ],
+      [
+        27,
+        "invalid output"
+      ],
+      [
+        28,
+        "invalid output"
+      ],
+      [
+        29,
+        "invalid output"
+      ],
+      [
+        30,
+        "invalid output"
+      ],
+      [
+        31,
+        "invalid output"
+      ],
+      [
+        32,
+        "invalid output"
+      ],
+      [
+        33,
+        "invalid output"
+      ],
+      [
+        34,
+        "invalid output"
+      ],
+      [
+        35,
+        "invalid output"
+      ],
+      [
+        36,
+        "invalid output"
+      ],
+      [
+        37,
+        "invalid output"
+      ]
+    ]
+  },
+  {
+    "id": "echo",
+    "arm": "kernel",
+    "promptHash": "0d44b6264782ab377aeb4a96df69d467a21b2cf8bbc4125246357469dc448f37",
+    "ms": 1255,
+    "input": 485,
+    "output": 204,
+    "hit": 0,
+    "finish": "stop",
+    "rules": "function rules(){return {kind:'graph',sense:'max',init:[0,0,0,0],patterns:['ABAB','BABA'],step(r,c,w,last,hit){let [len,abab,baba,first]=r;if(len===0){if(c!=='A'&&c!=='B'&&c!=='C')return null;return [[1,0,0,c],w];}if(c===last)return null;let na=abab+(hit('ABAB')?1:0);let nb=baba+(hit('BABA')?1:0);return [[len+1,na,nb,first],w+4*(hit('ABAB')?1:0)-3*(hit('BABA')?1:0)];},accept(r,last){let [len,abab,baba,first]=r;return len>0&&last===first;}};}",
+    "codeHash": "5ec78c9c9aa7699ee9f1573e9f163dc59866822f8fa47ab18f691fefb16244e4",
+    "failures": [
+      [
+        1,
+        "wrong"
+      ],
+      [
+        2,
+        "wrong"
+      ],
+      [
+        4,
+        "wrong"
+      ],
+      [
+        5,
+        "wrong"
+      ],
+      [
+        6,
+        "wrong"
+      ],
+      [
+        8,
+        "wrong"
+      ],
+      [
+        10,
+        "wrong"
+      ],
+      [
+        12,
+        "wrong"
+      ],
+      [
+        18,
+        "wrong"
+      ],
+      [
+        19,
+        "wrong"
+      ],
+      [
+        20,
+        "wrong"
+      ],
+      [
+        21,
+        "wrong"
+      ],
+      [
+        22,
+        "wrong"
+      ],
+      [
+        23,
+        "wrong"
+      ],
+      [
+        24,
+        "wrong"
+      ],
+      [
+        25,
+        "wrong"
+      ],
+      [
+        27,
+        "wrong"
+      ],
+      [
+        29,
+        "wrong"
+      ],
+      [
+        30,
+        "wrong"
+      ],
+      [
+        31,
+        "wrong"
+      ],
+      [
+        32,
+        "wrong"
+      ],
+      [
+        33,
+        "wrong"
+      ],
+      [
+        34,
+        "wrong"
+      ],
+      [
+        35,
+        "wrong"
+      ],
+      [
+        36,
+        "wrong"
+      ],
+      [
+        37,
+        "wrong"
+      ]
+    ]
+  },
+  {
+    "id": "inventory",
+    "arm": "kernel",
+    "promptHash": "2c5b4e18be6ae00df0c769eebbf289c5c0060c2eb2e300daaae19dabd3c208ef",
+    "ms": 1402,
+    "input": 495,
+    "output": 248,
+    "hit": 256,
+    "finish": "stop",
+    "rules": "function rules(){return {kind:'graph',sense:'min',tie:'max',init:[0,0,0,0,0],patterns:['ABC'],step(r,c,w,last,hit){let [inv,bb,ac,seenA,seenC]=r;let d=c==='A'?1:c==='B'?-1:0;let ni=inv+d;if(ni<0||ni>3)return null;let nbb=bb+((last==='B'&&c==='B')?1:0);let nac=ac;let nsa=seenA;let nsc=seenC;if(c==='A')nsa=1;if(c==='C'&&seenA)nac=1;if(c==='C')nsc=1;return [[ni,nbb,nac,nsa,nsc],w+2*((last==='B'&&c==='B')?1:0)];},accept(r,last){let [inv,bb,ac,seenA,seenC]=r;return inv===0&&ac===1;}};}",
+    "codeHash": "ceb5b8981c493458313f01f3d047786c6ffc964f77976eac8bae07168aaab576",
+    "failures": [
+      [
+        3,
+        "wrong"
+      ],
+      [
+        8,
+        "wrong"
+      ],
+      [
+        9,
+        "wrong"
+      ],
+      [
+        10,
+        "wrong"
+      ],
+      [
+        15,
+        "wrong"
+      ],
+      [
+        20,
+        "wrong"
+      ],
+      [
+        24,
+        "wrong"
+      ],
+      [
+        25,
+        "wrong"
+      ],
+      [
+        26,
+        "wrong"
+      ]
+    ]
+  },
+  {
+    "id": "paragraph",
+    "arm": "kernel",
+    "promptHash": "ef3e3a1b06e7e0331c8e1ce925ae6d6387377d37fe77148fe8dde442b726f914",
+    "ms": 4680,
+    "input": 449,
+    "output": 2048,
+    "hit": 128,
+    "finish": "length",
+    "rules": "function rules(){return {kind:'graph',sense:'min',init:[0,0,0,0],patterns:['AAA'],step(r,c,w,last,hit){\n  let [segB,seenC,lastA,lastB]=r;\n  if(hit('AAA'))return null;\n  let nb=segB, nc=seenC, na=0, nbb=0;\n  if(c==='A'){na=1;}\n  else if(c==='B'){nbb=1; nb=segB^1;}\n  else if(c==='C'){\n    if(segB!==0)return null;\n    nc=1; nb=0;\n  }\n  let score=w;\n  if(last==='A'&&c==='B'){}\n  if(last==='B'&&c==='A'){}\n  if(last==='A'&&c==='A'){}\n  if(last==='B'&&c==='B'){}\n  if(last==='C'&&c==='A'){}\n  if(last==='C'&&c==='B'){}\n  if(last==='A'&&c==='C'){}\n  if(last==='B'&&c==='C'){}\n  if(last==='C'&&c==='C'){}\n  if(last==='A'&&c==='B'){}\n  if(last==='B'&&c==='A'){}\n  if(last==='A'&&c==='A'){}\n  if(last==='B'&&c==='B'){}\n  if(last==='C'&&c==='A'){}\n  if(last==='C'&&c==='B'){}\n  if(last==='A'&&c==='C'){}\n  if(last==='B'&&c==='C'){}\n  if(last==='C'&&c==='C'){}\n  if(last==='A'&&c==='B'){}\n  if(last==='B'&&c==='A'){}\n  if(last==='A'&&c==='A'){}\n  if(last==='B'&&c==='B'){}\n  if(last==='C'&&c==='A'){}\n  if(last==='C'&&c==='B'){}\n  if(last==='A'&&c==='C'){}\n  if(last==='B'&&c==='C'){}\n  if(last==='C'&&c==='C'){}\n  if(last==='A'&&c==='B'){}\n  if(last==='B'&&c==='A'){}\n  if(last==='A'&&c==='A'){}\n  if(last==='B'&&c==='B'){}\n  if(last==='C'&&c==='A'){}\n  if(last==='C'&&c==='B'){}\n  if(last==='A'&&c==='C'){}\n  if(last==='B'&&c==='C'){}\n  if(last==='C'&&c==='C'){}\n  if(last==='A'&&c==='B'){}\n  if(last==='B'&&c==='A'){}\n  if(last==='A'&&c==='A'){}\n  if(last==='B'&&c==='B'){}\n  if(last==='C'&&c==='A'){}\n  if(last==='C'&&c==='B'){}\n  if(last==='A'&&c==='C'){}\n  if(last==='B'&&c==='C'){}\n  if(last==='C'&&c==='C'){}\n  if(last==='A'&&c==='B'){}\n  if(last==='B'&&c==='A'){}\n  if(last==='A'&&c==='A'){}\n  if(last==='B'&&c==='B'){}\n  if(last==='C'&&c==='A'){}\n  if(last==='C'&&c==='B'){}\n  if(last==='A'&&c==='C'){}\n  if(last==='B'&&c==='C'){}\n  if(last==='C'&&c==='C'){}\n  if(last==='A'&&c==='B'){}\n  if(last==='B'&&c==='A'){}\n  if(last==='A'&&c==='A'){}\n  if(last==='B'&&c==='B'){}\n  if(last==='C'&&c==='A'){}\n  if(last==='C'&&c==='B'){}\n  if(last==='A'&&c==='C'){}\n  if(last==='B'&&c==='C'){}\n  if(last==='C'&&c==='C'){}\n  if(last==='A'&&c==='B'){}\n  if(last==='B'&&c==='A'){}\n  if(last==='A'&&c==='A'){}\n  if(last==='B'&&c==='B'){}\n  if(last==='C'&&c==='A'){}\n  if(last==='C'&&c==='B'){}\n  if(last==='A'&&c==='C'){}\n  if(last==='B'&&c==='C'){}\n  if(last==='C'&&c==='C'){}\n  if(last==='A'&&c==='B'){}\n  if(last==='B'&&c==='A'){}\n  if(last==='A'&&c==='A'){}\n  if(last==='B'&&c==='B'){}\n  if(last==='C'&&c==='A'){}\n  if(last==='C'&&c==='B'){}\n  if(last==='A'&&c==='C'){}\n  if(last==='B'&&c==='C'){}\n  if(last==='C'&&c==='C'){}\n  if(last==='A'&&c==='B'){}\n  if(last==='B'&&c==='A'){}\n  if(last==='A'&&c==='A'){}\n  if(last==='B'&&c==='B'){}\n  if(last==='C'&&c==='A'){}\n  if(last==='C'&&c==='B'){}\n  if(last==='A'&&c==='C'){}\n  if(last==='B'&&c==='C'){}\n  if(last==='C'&&c==='C'){}\n  if(last==='A'&&c==='B'){}\n  if(last==='B'&&c==='A'){}\n  if(last==='A'&&c==='A'){}\n  if(last==='B'&&c==='B'){}\n  if(last==='C'&&c==='A'){}\n  if(last==='C'&&c==='B'){}\n  if(last==='A'&&c==='C'){}\n  if(last==='B'&&c==='C'){}\n  if(last==='C'&&c==='C'){}\n  if(last==='A'&&c==='B'){}\n  if(last==='B'&&c==='A'){}\n  if(last==='A'&&c==='A'){}\n  if(last==='B'&&c==='B'){}\n  if(last==='C'&&c==='A'){}\n  if(last==='C'&&c==='B'){}\n  if(last==='A'&&c==='C'){}\n  if(last==='B'&&c==='C'){}\n  if(last==='C'&&c==='C'){}\n  if(last==='A'&&c==='B'){}\n  if(last==='B'&&c==='A'){}\n  if(last==='A'&&c==='A'){}\n  if(last==='B'&&c==='B'){}\n  if(last==='C'&&c==='A'){}\n  if(last==='C'&&c==='B'){}\n  if(last==='A'&&c==='C'){}\n  if(last==='B'&&c==='C'){}\n  if(last==='C'&&c==='C'){}\n  if(last==='A'&&c==='B'){}\n  if(last==='B'&&c==='A'){}\n  if(last==='A'&&c==='A'){}\n  if(last==='B'&&c==='B'){}\n  if(last==='C'&&c==='A'){}\n  if(last==='C'&&c==='B'){}\n  if(last==='A'&&c==='C'){}\n  if(last==='B'&&c==='C'){}\n  if(last==='C'&&c==='C'){}\n  if(last==='A'&&c==='B'){}\n  if(last==='B'&&c==='A'){}\n  if(last==='A'&&c==='A'){}\n  if(last==='B'&&c==='B'){}\n  if(last==='C'&&c==='A'){}\n  if(last==='C'&&c==='B'){}\n  if(last==='A'&&c==='C'){}\n  if(last==='B'&&c==='C'){}\n  if(last==='C'&&c==='C'){}",
+    "codeHash": "64dcedd6dda73b63b3a287f25fe0718ad818fd8970a4961af0225f1ebc3a219e",
+    "failures": [
+      [
+        0,
+        "SyntaxError"
+      ],
+      [
+        1,
+        "SyntaxError"
+      ],
+      [
+        2,
+        "SyntaxError"
+      ],
+      [
+        3,
+        "SyntaxError"
+      ],
+      [
+        4,
+        "SyntaxError"
+      ],
+      [
+        5,
+        "SyntaxError"
+      ],
+      [
+        6,
+        "SyntaxError"
+      ],
+      [
+        7,
+        "SyntaxError"
+      ],
+      [
+        8,
+        "SyntaxError"
+      ],
+      [
+        9,
+        "SyntaxError"
+      ],
+      [
+        10,
+        "SyntaxError"
+      ],
+      [
+        11,
+        "SyntaxError"
+      ],
+      [
+        12,
+        "SyntaxError"
+      ],
+      [
+        13,
+        "SyntaxError"
+      ],
+      [
+        14,
+        "SyntaxError"
+      ],
+      [
+        15,
+        "SyntaxError"
+      ],
+      [
+        16,
+        "SyntaxError"
+      ],
+      [
+        17,
+        "SyntaxError"
+      ],
+      [
+        18,
+        "SyntaxError"
+      ],
+      [
+        19,
+        "SyntaxError"
+      ],
+      [
+        20,
+        "SyntaxError"
+      ],
+      [
+        21,
+        "SyntaxError"
+      ],
+      [
+        22,
+        "SyntaxError"
+      ],
+      [
+        23,
+        "SyntaxError"
+      ],
+      [
+        24,
+        "SyntaxError"
+      ],
+      [
+        25,
+        "SyntaxError"
+      ],
+      [
+        26,
+        "SyntaxError"
+      ],
+      [
+        27,
+        "SyntaxError"
+      ],
+      [
+        28,
+        "SyntaxError"
+      ],
+      [
+        29,
+        "SyntaxError"
+      ],
+      [
+        30,
+        "SyntaxError"
+      ],
+      [
+        31,
+        "SyntaxError"
+      ],
+      [
+        32,
+        "SyntaxError"
+      ],
+      [
+        33,
+        "SyntaxError"
+      ],
+      [
+        34,
+        "SyntaxError"
+      ],
+      [
+        35,
+        "SyntaxError"
+      ],
+      [
+        36,
+        "SyntaxError"
+      ],
+      [
+        37,
+        "SyntaxError"
+      ]
+    ]
+  },
+  {
+    "id": "rebate",
+    "arm": "kernel",
+    "promptHash": "cbf399f4d087cdf0165bba296fb866e27255a74e1bf86261eb304b3c21136310",
+    "ms": 1280,
+    "input": 486,
+    "output": 177,
+    "hit": 128,
+    "finish": "stop",
+    "rules": "function rules(){return {kind:'graph',sense:'min',tie:'min',init:[0,0,0],patterns:['ABA','BAB'],step(r,c,w,last,hit){let [a,b,cc]=r;if(c==='C'&&last==='C')return null;let na=a,nb=b,ncc=cc;if(c==='A')na=(a+1)%3;if(c==='B')nb=(b+1)%3;if(c==='C')ncc=(cc+1)%3;let s=w;if(hit('ABA'))s-=7;if(hit('BAB'))s+=4;return [[na,nb,ncc],s];},accept(r,last){return r[0]===1;}};}",
+    "codeHash": "af831fb4c904f5a860c1d3480ed61e20d9cbb3444992eb48053b5cb436da2c39",
+    "failures": []
+  },
+  {
+    "id": "switch",
+    "arm": "kernel",
+    "promptHash": "470d8d85a1368d6cc69275f1695ab77ad6dcf6ffd39c87ff4d1ee01fd7cfc603",
+    "ms": 1367,
+    "input": 483,
+    "output": 217,
+    "hit": 0,
+    "finish": "stop",
+    "rules": "function rules(){return {kind:'graph',sense:'min',tie:'min',init:[0,0,0,0],patterns:['ABC'],step(r,c,w,last,hit){let [seenA,seenC,hasC,lastB]=r;if(c==='B'&&!seenA)return null;if(c==='C'&&last==='A'&&lastB)return null;if(c==='A'&&last==='C'&&lastB)return null;let ns=[seenA,seenC,hasC,lastB];if(c==='A')ns[0]=1;if(c==='C'){ns[1]=1;ns[2]=1;}ns[3]=(c==='B')?1:0;let add=w;if(last!==''&&last!==c)add+=4;return [ns,add];},accept(r,last){return r[2]===1;}};}",
+    "codeHash": "ccdc60012cd5837f7fe195397ca5ae5cc51454f4facf957d884b631ddd71ba4f",
+    "failures": [
+      [
+        4,
+        "wrong"
+      ],
+      [
+        22,
+        "wrong"
+      ]
+    ]
+  },
+  {
+    "id": "tiles",
+    "arm": "kernel",
+    "promptHash": "dd6cac69f7fd89b84fcd22400fd67029a27d90d3fe47e19787bee48654138ffd",
+    "ms": 1553,
+    "input": 449,
+    "output": 301,
+    "hit": 128,
+    "finish": "stop",
+    "rules": "function rules(){return {kind:'slots',sense:'min',init:[0,0,0,0,0,0],patterns:['ABA','BAB','CCC','ABBA','BAA'],step(r,c,w,last,hit){\nlet [a,b,ab,ba,aba,bab]=r;\nlet na=a,nb=b,nab=ab,nba=ba,naba=aba,nbab=bab;\nif(c==='A'){na=a+1;nab=0;nba=0;naba=0;nbab=0;}\nelse if(c==='B'){nb=b+1;nab=0;nba=0;naba=0;nbab=0;}\nelse if(c==='C'){na=0;nb=0;nab=0;nba=0;naba=0;nbab=0;}\nlet score=w;\nif(hit('ABBA'))score+=5;\nif(hit('BAA'))score-=4;\nif(hit('ABA'))naba=1;\nif(hit('BAB'))nbab=1;\nif(hit('CCC'))return null;\nreturn [[na,nb,nab,nba,naba,nbab],score];\n},accept(r){let [a,b,ab,ba,aba,bab]=r;return (aba===1)!==(bab===1);}};}",
+    "codeHash": "11d7e485027d9a6947ec54a96137d8b908eec0d46e8942ed9bc85b1dd588a929",
+    "failures": [
+      [
+        1,
+        "wrong"
+      ],
+      [
+        5,
+        "wrong"
+      ],
+      [
+        8,
+        "wrong"
+      ],
+      [
+        12,
+        "wrong"
+      ],
+      [
+        13,
+        "wrong"
+      ],
+      [
+        15,
+        "wrong"
+      ],
+      [
+        16,
+        "wrong"
+      ],
+      [
+        19,
+        "wrong"
+      ],
+      [
+        20,
+        "wrong"
+      ],
+      [
+        25,
+        "wrong"
+      ],
+      [
+        26,
+        "wrong"
+      ],
+      [
+        28,
+        "wrong"
+      ],
+      [
+        29,
+        "wrong"
+      ],
+      [
+        30,
+        "wrong"
+      ],
+      [
+        31,
+        "wrong"
+      ],
+      [
+        32,
+        "wrong"
+      ],
+      [
+        35,
+        "wrong"
+      ],
+      [
+        36,
+        "wrong"
+      ],
+      [
+        37,
+        "wrong"
+      ]
+    ]
+  },
+  {
+    "id": "turns",
+    "arm": "kernel",
+    "promptHash": "4bf2b3c7a66cd5bf4492ca76296f3b7c2d276953b127cd9fa090efba94f968d4",
+    "ms": 1213,
+    "input": 483,
+    "output": 191,
+    "hit": 0,
+    "finish": "stop",
+    "rules": "function rules(){return {kind:'graph',sense:'min',tie:'min',init:[0,0,0],patterns:['ABC'],step(r,c,w,last,hit){let[ch,bb,ca]=r;if(last==='C'&&c==='A')return null;let nch=ch;if(last!==''&&last!==c)nch=ch+1;if(nch>2)return null;let nbb=bb+(c==='B'&&last==='B'?1:0);let nca=ca+(last==='C'&&c==='A'?1:0);return[[nch,nbb,nca],w-3*(c==='B'&&last==='B'?1:0)];},accept(r,last){return r[0]===2;}};}",
+    "codeHash": "4b08fde5d61701a7ee7c03d7b77eb2319e52e3e0d8a338f55bc065cac47feef7",
+    "failures": []
+  },
+  {
+    "id": "vouchers",
+    "arm": "kernel",
+    "promptHash": "708bf55c41c02947576357a6ceccc58ff4416c81b2e8796f91579601593c765c",
+    "ms": 1174,
+    "input": 498,
+    "output": 138,
+    "hit": 0,
+    "finish": "stop",
+    "rules": "function rules(){return {kind:'graph',sense:'max',tie:'min',init:[0,0,0],patterns:['ABC'],step(r,c,w,last,hit){let [v,b,hasB]=r;if(c==='C'){v=1;}else if(c==='B'){if(v!==1)return null;v=0;b=1;}let s=w;if(hit('ABC'))s-=3;return [[v,b,hasB],s];},accept(r,last){return r[1]===1&&r[2]===1;}};}",
+    "codeHash": "00cee1a3252db3730720f84443658d6d9dd676f0475e1af63173489c4e2fc5b9",
+    "failures": [
+      [
+        1,
+        "wrong"
+      ],
+      [
+        2,
+        "wrong"
+      ],
+      [
+        3,
+        "wrong"
+      ],
+      [
+        5,
+        "wrong"
+      ],
+      [
+        6,
+        "wrong"
+      ],
+      [
+        7,
+        "wrong"
+      ],
+      [
+        9,
+        "wrong"
+      ],
+      [
+        10,
+        "wrong"
+      ],
+      [
+        11,
+        "wrong"
+      ],
+      [
+        12,
+        "wrong"
+      ],
+      [
+        13,
+        "wrong"
+      ],
+      [
+        14,
+        "wrong"
+      ],
+      [
+        15,
+        "wrong"
+      ],
+      [
+        16,
+        "wrong"
+      ],
+      [
+        17,
+        "wrong"
+      ],
+      [
+        18,
+        "wrong"
+      ],
+      [
+        19,
+        "wrong"
+      ],
+      [
+        20,
+        "wrong"
+      ],
+      [
+        21,
+        "wrong"
+      ],
+      [
+        22,
+        "wrong"
+      ],
+      [
+        23,
+        "wrong"
+      ],
+      [
+        24,
+        "wrong"
+      ],
+      [
+        25,
+        "wrong"
+      ],
+      [
+        28,
+        "wrong"
+      ],
+      [
+        30,
+        "wrong"
+      ],
+      [
+        31,
+        "wrong"
+      ],
+      [
+        32,
+        "wrong"
+      ],
+      [
+        33,
+        "wrong"
+      ],
+      [
+        34,
+        "wrong"
+      ],
+      [
+        35,
+        "wrong"
+      ],
+      [
+        36,
+        "wrong"
+      ],
+      [
+        37,
+        "wrong"
+      ]
+    ]
+  }
+]

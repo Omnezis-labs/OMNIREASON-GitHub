@@ -1,0 +1,506 @@
+[
+  {
+    "id": "billing",
+    "arm": "base",
+    "calls": 1,
+    "input": 141,
+    "output": 288,
+    "hit": 0,
+    "ms": 1507,
+    "hidden": 28,
+    "attempts": [
+      {
+        "sha256": "b8c07c558356c39c32a85c0a15aed8cdee4c2445afcd3e7c6cd6325c9bf9bc12",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 0,
+    "publicFailed": 0,
+    "ok": true,
+    "hint": ""
+  },
+  {
+    "id": "billing",
+    "arm": "omni",
+    "calls": 1,
+    "input": 200,
+    "output": 414,
+    "hit": 0,
+    "ms": 1865,
+    "hidden": 28,
+    "attempts": [
+      {
+        "sha256": "d56015cf4485e1b42a2e3832664a9ef99ec8f85e9bcc291b62dc428076c87afd",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 0,
+    "publicFailed": 0,
+    "ok": true,
+    "hint": "Observed output mismatch. Inspect solution.js:1 as a candidate, not proof. Preserve passing behavior and fix the earliest reproducible cause. Test a tie broken only by the last criterion. Compare against exact boundary values. Isolate the first wrong intermediate value before rewriting."
+  },
+  {
+    "id": "build",
+    "arm": "base",
+    "calls": 1,
+    "input": 242,
+    "output": 243,
+    "hit": 0,
+    "ms": 1178,
+    "hidden": 30,
+    "attempts": [
+      {
+        "sha256": "658b841f946ebe2b8ceb59c1e44780ecf0db68d6cc775853ab763ada6e6deb2d",
+        "finish": "stop",
+        "publicFailed": 1
+      }
+    ],
+    "failed": 18,
+    "publicFailed": 1,
+    "ok": false,
+    "hint": ""
+  },
+  {
+    "id": "build",
+    "arm": "omni",
+    "calls": 1,
+    "input": 313,
+    "output": 254,
+    "hit": 0,
+    "ms": 1154,
+    "hidden": 30,
+    "attempts": [
+      {
+        "sha256": "02b2f48048b1c792edea5790802f19fcf4ed7d563ab4223da92b142541adf1a1",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 0,
+    "publicFailed": 0,
+    "ok": true,
+    "hint": "Observed output mismatch. Inspect solution.js:1 as a candidate, not proof. Preserve passing behavior and fix the earliest reproducible cause. Check the empty state as a real candidate, including on nonempty input. Check duplicate records both within and across groups before discarding data. Isolate the first wrong intermediate value before rewriting."
+  },
+  {
+    "id": "cache",
+    "arm": "base",
+    "calls": 1,
+    "input": 258,
+    "output": 240,
+    "hit": 124,
+    "ms": 1352,
+    "hidden": 26,
+    "attempts": [
+      {
+        "sha256": "02ec1864ac87ca4b90d2aa18c68d1f2021ddee14aa1d30203713cbb2644d1e2f",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 0,
+    "publicFailed": 0,
+    "ok": true,
+    "hint": ""
+  },
+  {
+    "id": "cache",
+    "arm": "omni",
+    "calls": 1,
+    "input": 310,
+    "output": 152,
+    "hit": 0,
+    "ms": 1022,
+    "hidden": 26,
+    "attempts": [
+      {
+        "sha256": "db8d0f0b88a3e77d628014bf520eac1f9beb65505cbaed3ed56a709564bdd4da",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 0,
+    "publicFailed": 0,
+    "ok": true,
+    "hint": "Observed output mismatch. Inspect solution.js:1 as a candidate, not proof. Preserve passing behavior and fix the earliest reproducible cause. Exercise an update at the exact expiry timestamp. Isolate the first wrong intermediate value before rewriting."
+  },
+  {
+    "id": "diff",
+    "arm": "base",
+    "calls": 1,
+    "input": 250,
+    "output": 364,
+    "hit": 0,
+    "ms": 1449,
+    "hidden": 36,
+    "attempts": [
+      {
+        "sha256": "b7eacab590bef039c63a640e4e3c4be00b0e17578d735f351de72bcaf28ecbe7",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 0,
+    "publicFailed": 0,
+    "ok": true,
+    "hint": ""
+  },
+  {
+    "id": "diff",
+    "arm": "omni",
+    "calls": 1,
+    "input": 303,
+    "output": 361,
+    "hit": 128,
+    "ms": 1498,
+    "hidden": 36,
+    "attempts": [
+      {
+        "sha256": "a4e864676d51e05fb2ee7638b88e0e688470128816b65a2666ff7c4fe70763c4",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 0,
+    "publicFailed": 0,
+    "ok": true,
+    "hint": "Observed output mismatch. Inspect solution.js:1 as a candidate, not proof. Preserve passing behavior and fix the earliest reproducible cause. Compare the ordered result, not only its members. Isolate the first wrong intermediate value before rewriting."
+  },
+  {
+    "id": "jobs",
+    "arm": "base",
+    "calls": 1,
+    "input": 263,
+    "output": 626,
+    "hit": 0,
+    "ms": 2370,
+    "hidden": 26,
+    "attempts": [
+      {
+        "sha256": "36ebcb1d70d79263980bbf4491e8601cbd8e282d4785aaf2aa02cc07dd859452",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 0,
+    "publicFailed": 0,
+    "ok": true,
+    "hint": ""
+  },
+  {
+    "id": "jobs",
+    "arm": "omni",
+    "calls": 1,
+    "input": 331,
+    "output": 509,
+    "hit": 0,
+    "ms": 1851,
+    "hidden": 26,
+    "attempts": [
+      {
+        "sha256": "7b0f4638c02ae2328f4b70bee1412709046a89264f56f52002b04075fa5f4f46",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 0,
+    "publicFailed": 0,
+    "ok": true,
+    "hint": "Observed output mismatch. Inspect solution.js:1 as a candidate, not proof. Preserve passing behavior and fix the earliest reproducible cause. Check the empty state as a real candidate, including on nonempty input. Test a tie broken only by the last criterion. Isolate the first wrong intermediate value before rewriting."
+  },
+  {
+    "id": "limiter",
+    "arm": "base",
+    "calls": 1,
+    "input": 213,
+    "output": 71,
+    "hit": 0,
+    "ms": 836,
+    "hidden": 25,
+    "attempts": [
+      {
+        "sha256": "47978d7167caf16372085605952a635e3c2d27c495731efa7c3270d0cdc9f194",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 0,
+    "publicFailed": 0,
+    "ok": true,
+    "hint": ""
+  },
+  {
+    "id": "limiter",
+    "arm": "omni",
+    "calls": 1,
+    "input": 266,
+    "output": 570,
+    "hit": 0,
+    "ms": 2267,
+    "hidden": 25,
+    "attempts": [
+      {
+        "sha256": "c0c927f403ff8df156d703bc429b438cf0d88b6a7a23068230e66472c035e061",
+        "finish": "stop",
+        "publicFailed": 2
+      }
+    ],
+    "failed": 25,
+    "publicFailed": 2,
+    "ok": false,
+    "hint": "Observed output mismatch. Inspect solution.js:1 as a candidate, not proof. Preserve passing behavior and fix the earliest reproducible cause. Compare the ordered result, not only its members. Isolate the first wrong intermediate value before rewriting."
+  },
+  {
+    "id": "overlap",
+    "arm": "base",
+    "calls": 1,
+    "input": 248,
+    "output": 235,
+    "hit": 0,
+    "ms": 1173,
+    "hidden": 35,
+    "attempts": [
+      {
+        "sha256": "3917d33f0e527893806e392a24f1a8692b2346e8b2e5b41dfefecd4d8b47326f",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 0,
+    "publicFailed": 0,
+    "ok": true,
+    "hint": ""
+  },
+  {
+    "id": "overlap",
+    "arm": "omni",
+    "calls": 1,
+    "input": 306,
+    "output": 245,
+    "hit": 0,
+    "ms": 1080,
+    "hidden": 35,
+    "attempts": [
+      {
+        "sha256": "cfc8ccd959f544ea2b4dff9261dcd29ff28bb9cd73632482d0080feb0bde6c9c",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 0,
+    "publicFailed": 0,
+    "ok": true,
+    "hint": "Observed output mismatch. Inspect solution.js:1 as a candidate, not proof. Preserve passing behavior and fix the earliest reproducible cause. Check the empty state as a real candidate, including on nonempty input. Isolate the first wrong intermediate value before rewriting."
+  },
+  {
+    "id": "parser",
+    "arm": "base",
+    "calls": 1,
+    "input": 190,
+    "output": 176,
+    "hit": 0,
+    "ms": 1044,
+    "hidden": 45,
+    "attempts": [
+      {
+        "sha256": "d1bde07159466a6fd5e578dcdef06a5964ca6e7e718adcc8b0e8df2a076a46e4",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 0,
+    "publicFailed": 0,
+    "ok": true,
+    "hint": ""
+  },
+  {
+    "id": "parser",
+    "arm": "omni",
+    "calls": 1,
+    "input": 248,
+    "output": 114,
+    "hit": 0,
+    "ms": 919,
+    "hidden": 45,
+    "attempts": [
+      {
+        "sha256": "9ec382c76d346895a31aa32786435fdc9694f9699ce5b7fb57011bf637190040",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 0,
+    "publicFailed": 0,
+    "ok": true,
+    "hint": "Observed output mismatch. Inspect solution.js:1 as a candidate, not proof. Preserve passing behavior and fix the earliest reproducible cause. Check the empty state as a real candidate, including on nonempty input. Isolate the first wrong intermediate value before rewriting."
+  },
+  {
+    "id": "ranking",
+    "arm": "base",
+    "calls": 1,
+    "input": 221,
+    "output": 99,
+    "hit": 0,
+    "ms": 881,
+    "hidden": 28,
+    "attempts": [
+      {
+        "sha256": "556dc03f5089897d46e567c27bcf9fd43b73625a5131fdf980a088471619224c",
+        "finish": "stop",
+        "publicFailed": 1
+      }
+    ],
+    "failed": 7,
+    "publicFailed": 1,
+    "ok": false,
+    "hint": ""
+  },
+  {
+    "id": "ranking",
+    "arm": "omni",
+    "calls": 1,
+    "input": 287,
+    "output": 106,
+    "hit": 0,
+    "ms": 824,
+    "hidden": 28,
+    "attempts": [
+      {
+        "sha256": "f419e1c94d2ca37b761c9a7fdf28131ed7f09846a5b65cacf972adfee220d8bd",
+        "finish": "stop",
+        "publicFailed": 1
+      }
+    ],
+    "failed": 7,
+    "publicFailed": 1,
+    "ok": false,
+    "hint": "Observed output mismatch. Inspect solution.js:1 as a candidate, not proof. Preserve passing behavior and fix the earliest reproducible cause. Check duplicate records both within and across groups before discarding data. Test a tie broken only by the last criterion. Isolate the first wrong intermediate value before rewriting."
+  },
+  {
+    "id": "routing",
+    "arm": "base",
+    "calls": 1,
+    "input": 289,
+    "output": 564,
+    "hit": 0,
+    "ms": 1915,
+    "hidden": 28,
+    "attempts": [
+      {
+        "sha256": "369cd302d9cb1b4b2fad79d341a15e568ce183784a84b42ed1035155ab0487fb",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 0,
+    "publicFailed": 0,
+    "ok": true,
+    "hint": ""
+  },
+  {
+    "id": "routing",
+    "arm": "omni",
+    "calls": 1,
+    "input": 342,
+    "output": 402,
+    "hit": 128,
+    "ms": 1586,
+    "hidden": 28,
+    "attempts": [
+      {
+        "sha256": "8a0a128f31d9fc3781a7fdee5ccf92c73889b337d3c615702524dc4d45c5826c",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 9,
+    "publicFailed": 0,
+    "ok": false,
+    "hint": "Observed output mismatch. Inspect solution.js:1 as a candidate, not proof. Preserve passing behavior and fix the earliest reproducible cause. Test a tie broken only by the last criterion. Isolate the first wrong intermediate value before rewriting."
+  },
+  {
+    "id": "transactions",
+    "arm": "base",
+    "calls": 1,
+    "input": 277,
+    "output": 125,
+    "hit": 128,
+    "ms": 885,
+    "hidden": 32,
+    "attempts": [
+      {
+        "sha256": "01ae63fb33999c3530a6d8088026af1364b1bbbc7c8e35109ce571d7544fc8af",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 0,
+    "publicFailed": 0,
+    "ok": true,
+    "hint": ""
+  },
+  {
+    "id": "transactions",
+    "arm": "omni",
+    "calls": 1,
+    "input": 321,
+    "output": 159,
+    "hit": 0,
+    "ms": 1042,
+    "hidden": 32,
+    "attempts": [
+      {
+        "sha256": "eb3c21d769245f6c54433bc2f4cfa1468b310a3bf66f694da412537843d3cc79",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 11,
+    "publicFailed": 0,
+    "ok": false,
+    "hint": "Observed output mismatch. Inspect solution.js:1 as a candidate, not proof. Preserve passing behavior and fix the earliest reproducible cause.  Isolate the first wrong intermediate value before rewriting."
+  },
+  {
+    "id": "window",
+    "arm": "base",
+    "calls": 1,
+    "input": 189,
+    "output": 307,
+    "hit": 0,
+    "ms": 1330,
+    "hidden": 34,
+    "attempts": [
+      {
+        "sha256": "bb7a0c47017ea78cef1e1ff6fc7b58bab4422000c9bfa18a62bc51374a91c1b2",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 0,
+    "publicFailed": 0,
+    "ok": true,
+    "hint": ""
+  },
+  {
+    "id": "window",
+    "arm": "omni",
+    "calls": 1,
+    "input": 257,
+    "output": 263,
+    "hit": 0,
+    "ms": 1306,
+    "hidden": 34,
+    "attempts": [
+      {
+        "sha256": "0a26eb91a8e9c9d693876637305261391055f6d623f3d8d7ba4f3f983dd867f7",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 0,
+    "publicFailed": 0,
+    "ok": true,
+    "hint": "Observed output mismatch. Inspect solution.js:1 as a candidate, not proof. Preserve passing behavior and fix the earliest reproducible cause. Check the empty state as a real candidate, including on nonempty input. Test a tie broken only by the last criterion. Isolate the first wrong intermediate value before rewriting."
+  }
+]

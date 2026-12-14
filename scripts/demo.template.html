@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>OMNIREASON · Fault isolation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a1020;color:#eaf1ff;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1120px,94%);margin:0 auto;padding:32px 0}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{border-bottom:1px solid #29334b;padding-bottom:22px}
+strong{font-size:17px;letter-spacing:2px}svg{width:42px;height:42px}
+button{color:inherit;background:#182339;border:1px solid #3b4962;border-radius:8px;font:inherit;cursor:pointer;padding:7px 14px}
+button:hover,button:focus-visible{border-color:#5de8d1}h1{font-size:clamp(29px,4.6vw,55px);letter-spacing:-.045em;line-height:1.07;margin:34px 0 12px}
+p{margin:8px 0 20px;color:#aabbd4}section{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;margin:26px 0}
+article,aside,details{border-radius:16px;border:1px solid #2a3851;background:#101b30;padding:22px}
+h2{font-size:18px;margin:0}small,.tag{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em;color:#66e7cf}
+table{width:100%;border-collapse:collapse;margin:15px 0 0;text-align:center}
+th,td{font-size:14px;padding:10px 0;border-bottom:1px solid #26344c}
+tr:last-child td{border-bottom:0}th{font-weight:500;color:#9eb3ce}
+td:first-child,th:first-child{text-align:left}td:last-child,th:last-child{text-align:right}
+td button{font-weight:650;font-size:13px;width:86px;padding:6px 0}
+td i{display:inline-block;width:11px;height:11px;border-radius:50%;background:#344560}
+td i.on{background:#75e4d1;box-shadow:0 0 0 4px #75e4d119}
+[data-state=pass]{background:#153936;color:#85f3dd;border-color:#235950}
+[data-state=fail]{background:#432636;color:#ff9fa4;border-color:#794054}
+[data-next=true]{background:#ffbb74;color:#162037;border-color:#ffbb74}
+#result{font-size:26px;font-weight:650;letter-spacing:-.03em;margin:8px 0;overflow-wrap:anywhere}
+#recommend{font-size:22px;font-weight:650;color:#ffbb74;margin:8px 0}
+hr{border:0;border-top:1px solid #2a3851;margin:24px 0}
+details{padding:14px 20px}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;user-select:all;color:#a6f2e7}
+footer{color:#93a6c1;font-size:13px;margin:18px 0}#note{margin:0}
+@media(max-width:850px){section{grid-template-columns:1fr}article,aside{padding:16px}footer{display:block}}
+@media(max-width:530px){td,th{font-size:11px}td button{width:67px}main{width:96%;padding:14px 0}article{padding:10px}strong{font-size:13px}header{gap:4px}small{font-size:10px}.row{gap:6px}header small{display:none}}
+</style>
+<main><header><div class="row"><!--ICON--><strong>OMNIREASON</strong><small id="offline"></small></div><button id="lang">RU</button></header>
+<h1 id="title"></h1><p id="subtitle"></p>
+<section><article><div class="row"><h2 id="matrix"></h2><button id="reset"></button></div>
+<table><thead><tr><th id="test"></th><th>View</th><th>Parser</th><th>Cache</th><th>Store</th><th id="status"></th></tr></thead><tbody id="rows"></tbody></table>
+</article><aside aria-live="polite"><small id="candidates"></small><div id="result"></div><p id="reason"></p>
+<hr><small id="next"></small><div id="recommend"></div><p id="note"></p></aside></section>
+<details><summary id="command"></summary><pre id="payload"></pre></details><footer><div id="assumption"></div><div>OMNIREASON · 0.5.0</div></footer></main>
+<script>
+/*CORE*/
+const el=id=>document.getElementById(id)
+let ru=false,outcomes=example.map(x=>x[2])
+const say=(en,rus)=>ru?rus:en
+const write=(k,en,rus)=>el(k).textContent=say(en,rus)
+function draw(){
+ document.documentElement.lang=ru?'ru':'en'
+ write('lang','RU','EN')
+ write('offline','Offline demo','Локальный демо-режим')
+ write('title','Which test should run next?','Какой тест запустить дальше?')
+ write('subtitle','Change a test result to narrow down the fault. Each bright dot marks a component the test touches.','Меняйте результаты проверок, чтобы найти причину сбоя. Яркие точки отмечают затронутые компоненты.')
+ write('matrix','Test coverage','Покрытие тестами')
+ write('reset','Reset','Сброс')
+ write('test','Test','Тест')
+ write('status','Result','Итог')
+ write('candidates','Smallest explanations','Минимальные объяснения')
+ write('next','Next check','Следующая проверка')
+ write('command','Show the equivalent Harness command','Показать команду для Harness')
+ write('assumption','Assumption: a test fails exactly when it touches a faulty component.','Допущение: тест падает тогда и только тогда, когда задействован неисправный компонент.')
+ const q=exampleRequest(outcomes),d=q.tests.length?diagnose(q):null
+ const bad=d?.status==='inconsistent'
+ const label=d?.next?.label
+ const options=d?.alternatives.map(a=>a.faults.join(' + ')).join(say(' or ',' или '))
+ write('result',!d?'No observations':bad?'Conflicting results':options||'No fault needed',!d?'Нет наблюдений':bad?'Противоречие':options||'Сбой не требуется')
+ write('reason',!d?'Set at least one result.':bad?'No fault set fits every observation. Check for flaky tests or incomplete coverage.':d.count>1?'Several fault sets fit the observations equally well.':'One minimum set fits the observations. Confirm it independently.',
+ !d?'Укажите хотя бы один результат.':bad?'Нет набора причин, который объясняет все результаты. Проверьте стабильность тестов и покрытие.':d.count>1?'Наблюдения одинаково хорошо объясняются несколькими наборами причин.':'Найден один минимальный набор причин. Подтвердите его отдельно.')
+ write('recommend',!d?'Search':bad?'Recheck the failures':label||'Review evidence',!d?'Search':bad?'Перепроверьте сбои':label||'Сверьте факты')
+ write('note',label&&!bad?'Try changing '+label+' to Pass, then Fail. This test separates the remaining possibilities.':'Select a result to cycle between Pass, Fail and Untested.',
+ label&&!bad?'Для '+label+' выберите «Успех», затем «Сбой». Результат разделит оставшиеся гипотезы.':'Нажатие на результат переключает «Успех», «Сбой» и «Нет».')
+ el('payload').textContent=d?'/omni smart\n/omni check '+JSON.stringify(q):'—'
+ const focus=document.activeElement?.id
+ el('rows').replaceChildren()
+ example.forEach(([name,coverage],i)=>{
+  const row=el('rows').insertRow()
+  row.insertCell().textContent=name
+  for(const component of components){
+   const dot=document.createElement('i'),hit=coverage.includes(component)
+   if(hit) dot.className='on'
+   dot.setAttribute('role','img')
+   dot.setAttribute('aria-label',hit?say('covered','есть'):say('absent','нет'))
+   row.insertCell().append(dot)
+  }
+  const b=document.createElement('button')
+  b.id='result'+i
+  b.textContent=({pass:say('Pass','Успех'),fail:say('Fail','Сбой'),unknown:say('Untested','Нет')})[outcomes[i]]
+  b.dataset.state=outcomes[i]
+  b.dataset.next=String(name===label&&!bad)
+  b.setAttribute('aria-label',name+' · '+b.textContent)
+  b.onclick=()=>{outcomes[i]=({unknown:'pass',pass:'fail',fail:'unknown'})[outcomes[i]];draw()}
+  row.insertCell().append(b)
+ })
+ if(focus?.startsWith('result')) el(focus)?.focus({preventScroll:true})
+}
+el('lang').onclick=()=>{ru=!ru;draw()}
+el('reset').onclick=()=>{outcomes=example.map(x=>x[2]);draw()}
+draw()
+</script></html>

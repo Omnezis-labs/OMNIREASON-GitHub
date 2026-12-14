@@ -1,0 +1,204 @@
+{
+  "version": "v20.20.2",
+  "unit": "microseconds",
+  "changed": [
+    "checkpoint.js",
+    "diagnosis.js",
+    "residual.js",
+    "evidence.js",
+    "core.js"
+  ],
+  "names": [
+    "multi-fault diagnosis selects probe by worst-case gain per cost",
+    "duplicate coverage is not an independent vote",
+    "signed residual detects cancellation and suggests a discriminating intervention",
+    "checkpoint preserves graph and spent attempts, rejects tampering",
+    "automatic evidence is isolated, temporary and opt-in",
+    "paired scorer counts failed attempts and rejects incomplete or duplicate pairs",
+    "failing check prioritizes its ancestors and focus can be cleared",
+    "unlimited parallel capacity and arbitrary input order",
+    "malformed DAGs rejected atomically",
+    "descendant invalidation preserves other branch",
+    "changed evidence with same verdict also reopens descendants",
+    "actual SAT witness agrees with independent boolean evaluation for 500 formulas",
+    "empty clauses and upper boundary",
+    "entailment distinguishes inconsistent assumptions and counterexamples",
+    "all modes count invalid attempts and stop",
+    "stagnation ends repeated probes",
+    "OFF, pause and isolation across sessions",
+    "concurrent admissions cannot overrun cap even on pause",
+    "usage and tool errors never imply evidence",
+    "cancelled dispatch consumes no check"
+  ],
+  "tests": [
+    [
+      "T0",
+      2801,
+      [
+        "diagnosis.js"
+      ]
+    ],
+    [
+      "T1",
+      879,
+      [
+        "diagnosis.js"
+      ]
+    ],
+    [
+      "T2",
+      1468,
+      [
+        "residual.js"
+      ]
+    ],
+    [
+      "T3",
+      2737,
+      [
+        "checkpoint.js",
+        "core.js"
+      ]
+    ],
+    [
+      "T4",
+      3888,
+      [
+        "checkpoint.js",
+        "core.js",
+        "diagnosis.js",
+        "evidence.js",
+        "residual.js"
+      ]
+    ],
+    [
+      "T5",
+      9527,
+      []
+    ],
+    [
+      "T6",
+      1162,
+      [
+        "core.js"
+      ]
+    ],
+    [
+      "T7",
+      1061,
+      [
+        "core.js"
+      ]
+    ],
+    [
+      "T8",
+      1023,
+      [
+        "core.js"
+      ]
+    ],
+    [
+      "T9",
+      2203,
+      [
+        "core.js"
+      ]
+    ],
+    [
+      "T10",
+      1121,
+      [
+        "core.js"
+      ]
+    ],
+    [
+      "T11",
+      13511,
+      [
+        "core.js"
+      ]
+    ],
+    [
+      "T12",
+      9597,
+      [
+        "core.js"
+      ]
+    ],
+    [
+      "T13",
+      1008,
+      [
+        "core.js"
+      ]
+    ],
+    [
+      "T14",
+      964,
+      [
+        "core.js"
+      ]
+    ],
+    [
+      "T15",
+      693,
+      [
+        "core.js"
+      ]
+    ],
+    [
+      "T16",
+      1300,
+      [
+        "core.js"
+      ]
+    ],
+    [
+      "T17",
+      1457,
+      [
+        "core.js"
+      ]
+    ],
+    [
+      "T18",
+      2112,
+      [
+        "core.js"
+      ]
+    ],
+    [
+      "T19",
+      1376,
+      [
+        "core.js"
+      ]
+    ]
+  ],
+  "cover": {
+    "complete": true,
+    "distinguish": false,
+    "selected": [
+      "T4"
+    ],
+    "cost": 3888,
+    "fullCost": 59888,
+    "missing": [],
+    "tied": []
+  },
+  "separate": {
+    "complete": true,
+    "distinguish": true,
+    "selected": [
+      "T4",
+      "T1",
+      "T2",
+      "T3",
+      "T15"
+    ],
+    "cost": 9665,
+    "fullCost": 59888,
+    "missing": [],
+    "tied": []
+  }
+}

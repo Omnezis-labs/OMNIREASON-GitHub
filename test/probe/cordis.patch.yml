@@ -1,0 +1,4 @@
+- insert:
+    - id: omnireason-test-probe
+      name: '@omnireason/probe'
+      config: {}

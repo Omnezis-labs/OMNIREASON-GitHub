@@ -1,0 +1,290 @@
+[
+  {
+    "phase": "coding",
+    "id": "overlap",
+    "final": {
+      "base": 0,
+      "omni": 0
+    },
+    "finalChecks": 37,
+    "base": "1111111111111111111111111111111111111",
+    "omni": "1111111111111111111111111111111111111",
+    "chosen": "base"
+  },
+  {
+    "phase": "coding",
+    "id": "cache",
+    "final": {
+      "base": 0,
+      "omni": 0
+    },
+    "finalChecks": 28,
+    "base": "1111111111111111111111111111",
+    "omni": "1111111111111111111111111111",
+    "chosen": "base"
+  },
+  {
+    "phase": "coding",
+    "id": "billing",
+    "final": {
+      "base": 0,
+      "omni": 0
+    },
+    "finalChecks": 26,
+    "base": "11111111111111111111111111",
+    "omni": "11111111111111111111111111",
+    "chosen": "base"
+  },
+  {
+    "phase": "coding",
+    "id": "build",
+    "final": {
+      "base": 0,
+      "omni": 0
+    },
+    "finalChecks": 32,
+    "base": "11111111111111111111111111111111",
+    "omni": "11111111111111111111111111111111",
+    "chosen": "base"
+  },
+  {
+    "phase": "coding",
+    "id": "diff",
+    "final": {
+      "base": 0,
+      "omni": 0
+    },
+    "finalChecks": 38,
+    "base": "1111111111111111111111111111111111111",
+    "omni": "1111111111111111111111111111111111111",
+    "chosen": "base"
+  },
+  {
+    "phase": "coding",
+    "id": "parser",
+    "final": {
+      "base": 0,
+      "omni": 0
+    },
+    "finalChecks": 39,
+    "base": "111111111111111111111111111111111111111",
+    "omni": "111111111111111111111111111111111111111",
+    "chosen": "base"
+  },
+  {
+    "phase": "coding",
+    "id": "jobs",
+    "final": {
+      "base": 0,
+      "omni": 4
+    },
+    "finalChecks": 28,
+    "base": "1111111111111111111111111111",
+    "omni": "1111101111011111111101111111",
+    "chosen": "base"
+  },
+  {
+    "phase": "coding",
+    "id": "transactions",
+    "final": {
+      "base": 0,
+      "omni": 0
+    },
+    "finalChecks": 33,
+    "base": "111111111111111111111111111111111",
+    "omni": "111111111111111111111111111111111",
+    "chosen": "base"
+  },
+  {
+    "phase": "coding",
+    "id": "ranking",
+    "final": {
+      "base": 0,
+      "omni": 7
+    },
+    "finalChecks": 29,
+    "base": "11111111111111111111111111111",
+    "omni": "11111110111110101011010111111",
+    "chosen": "base"
+  },
+  {
+    "phase": "coding",
+    "id": "window",
+    "final": {
+      "base": 0,
+      "omni": 0
+    },
+    "finalChecks": 34,
+    "base": "1111111111111111111111111111111111",
+    "omni": "1111111111111111111111111111111111",
+    "chosen": "base"
+  },
+  {
+    "phase": "coding",
+    "id": "routing",
+    "final": {
+      "base": 0,
+      "omni": 0
+    },
+    "finalChecks": 29,
+    "base": "11111111111111111111111111111",
+    "omni": "11111111111111111111111111111",
+    "chosen": "base"
+  },
+  {
+    "phase": "coding",
+    "id": "limiter",
+    "final": {
+      "base": 0,
+      "omni": 0
+    },
+    "finalChecks": 26,
+    "base": "11111111111111111111111111",
+    "omni": "11111111111111111111111111",
+    "chosen": "base"
+  },
+  {
+    "phase": "repairs",
+    "id": "overlap",
+    "final": {
+      "base": 0,
+      "omni": 0
+    },
+    "finalChecks": 38,
+    "base": "11111111111111111111111111111111111111",
+    "omni": "11111111111111111111111111111111111111",
+    "chosen": "base"
+  },
+  {
+    "phase": "repairs",
+    "id": "cache",
+    "final": {
+      "base": 0,
+      "omni": 0
+    },
+    "finalChecks": 29,
+    "base": "11111111111111111111111111111",
+    "omni": "11111111111111111111111111111",
+    "chosen": "base"
+  },
+  {
+    "phase": "repairs",
+    "id": "billing",
+    "final": {
+      "base": 0,
+      "omni": 0
+    },
+    "finalChecks": 27,
+    "base": "111111111111111111111111111",
+    "omni": "111111111111111111111111111",
+    "chosen": "base"
+  },
+  {
+    "phase": "repairs",
+    "id": "build",
+    "final": {
+      "base": 20,
+      "omni": 0
+    },
+    "finalChecks": 33,
+    "base": "101001000000100110000010110110101",
+    "omni": "111111111111111111111111111111111",
+    "chosen": "omni"
+  },
+  {
+    "phase": "repairs",
+    "id": "diff",
+    "final": {
+      "base": 0,
+      "omni": 0
+    },
+    "finalChecks": 39,
+    "base": "11111111111111111111111111111111111111",
+    "omni": "11111111111111111111111111111111111111",
+    "chosen": "base"
+  },
+  {
+    "phase": "repairs",
+    "id": "parser",
+    "final": {
+      "base": 0,
+      "omni": 0
+    },
+    "finalChecks": 40,
+    "base": "1111111111111111111111111111111111111111",
+    "omni": "1111111111111111111111111111111111111111",
+    "chosen": "base"
+  },
+  {
+    "phase": "repairs",
+    "id": "jobs",
+    "final": {
+      "base": 0,
+      "omni": 0
+    },
+    "finalChecks": 29,
+    "base": "11111111111111111111111111111",
+    "omni": "11111111111111111111111111111",
+    "chosen": "base"
+  },
+  {
+    "phase": "repairs",
+    "id": "transactions",
+    "final": {
+      "base": 0,
+      "omni": 14
+    },
+    "finalChecks": 34,
+    "base": "1111111111111111111111111111111111",
+    "omni": "1101101101010011011110001101100000",
+    "chosen": "base"
+  },
+  {
+    "phase": "repairs",
+    "id": "ranking",
+    "final": {
+      "base": 8,
+      "omni": 8
+    },
+    "finalChecks": 30,
+    "base": "101111110111110101011010111111",
+    "omni": "101111110111110101011010111111",
+    "chosen": "base"
+  },
+  {
+    "phase": "repairs",
+    "id": "window",
+    "final": {
+      "base": 0,
+      "omni": 0
+    },
+    "finalChecks": 35,
+    "base": "11111111111111111111111111111111111",
+    "omni": "11111111111111111111111111111111111",
+    "chosen": "base"
+  },
+  {
+    "phase": "repairs",
+    "id": "routing",
+    "final": {
+      "base": 0,
+      "omni": 7
+    },
+    "finalChecks": 30,
+    "base": "111111111111111111111111111111",
+    "omni": "111111001111111011011111101000",
+    "chosen": "base"
+  },
+  {
+    "phase": "repairs",
+    "id": "limiter",
+    "final": {
+      "base": 0,
+      "omni": 27
+    },
+    "finalChecks": 27,
+    "base": "111111111111111111111111111",
+    "omni": "000000000000000000000000000",
+    "chosen": "base"
+  }
+]

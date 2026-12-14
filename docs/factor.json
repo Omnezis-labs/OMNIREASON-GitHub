@@ -1,0 +1,2173 @@
+[
+  {
+    "id": "assembly",
+    "arm": "factor",
+    "promptHash": "fa282792d1a2d582aec7aa9e4b656f88eeedfeef3261bd2fde4e7a49bdcc4cc4",
+    "ms": 1225,
+    "input": 180,
+    "output": 244,
+    "hit": 0,
+    "finish": "stop",
+    "rules": "function step(r,c,p,hit){\n  if(p===\"B\"&&c===\"C\")return false;\n  if(p===\"A\"&&c===\"B\")r[0]=1;\n  if(p===\"B\"&&c===\"A\")r[1]=1;\n  if(p===\"A\"&&c===\"A\")r[2]++;\n  if(r[2]>0&&p===\"A\"&&c===\"A\")r[3]=1;\n  if(p===\"A\"&&c===\"A\"&&r[2]>=2)r[4]=1;\n  if(p===\"A\"&&c===\"A\"){if(r[2]>=2)r[5]=1;}\n  if(p===\"A\"&&c===\"A\"&&r[2]>=2)r[6]=1;\n  if(p===\"A\"&&c===\"A\"&&r[2]>=2)r[7]=1;\n  return true;\n}\nfunction finish(r,p){\n  return r[0]===1&&r[1]===1;\n}",
+    "codeHash": "7b5c163f0a9a7d595db7e36121e1e46f00e40e42e99b4a91cd267cc84e0b7ce9",
+    "failures": []
+  },
+  {
+    "id": "audit",
+    "arm": "factor",
+    "promptHash": "cc97801a75363e3fb46e558beaebf8a8be26f6d223722225493d3024b47a622e",
+    "ms": 2274,
+    "input": 176,
+    "output": 458,
+    "hit": 0,
+    "finish": "stop",
+    "rules": "function step(r,c,p,hit){\n  const A=0,B=1,C=2;\n  const ci = c==='A'?A:c==='B'?B:C;\n  const pi = p===''?-1:p==='A'?A:p==='B'?B:C;\n  // r[0]=countA, r[1]=countB, r[2]=countC, r[3]=aaa flag, r[4]=aca count, r[5]=ab count, r[6]=last, r[7]=len\n  if(ci===B && r[1]>=1) return false;\n  if(ci===A && pi===A && r[6]===A && r[7]>=2) return false; // would make AAA\n  // update\n  if(ci===A) r[0]++;\n  else if(ci===B) r[1]++;\n  else r[2]++;\n  if(ci===A && pi===A && r[6]===A) r[3]=1;\n  if(ci===A && pi===C && r[7]>=2 && r[6]===C){} // need prev-prev\n  // track aca: need last two letters\n  // store prev letter in r[6], and prev-prev in... we only have r[6]. Use r[3] as aaa flag, need another slot.\n  // Repurpose: r[6]=last, r[7]=len. Need prevprev. Let's use r[3] as aaa, and encode prevprev in... \n  // Actually we can detect ACA via hit(\"ACA\")? hit is for literal substring ending at c. \"ACA\" ends at c=A. Yes!\n  if(hit(\"ACA\")) r[4]++;\n  if(hit(\"AB\")) r[5]++;\n  r[6]=ci;\n  r[7]++;\n  return true;\n}\nfunction finish(r,p){\n  if(r[1]!==1) return false;\n  if(r[3]===1) return false;\n  return true;\n}",
+    "codeHash": "17db5b9ed35078709e04a36a971a76661333d3621496e26d348aedb1936b205d",
+    "failures": [
+      [
+        1,
+        "wrong"
+      ],
+      [
+        3,
+        "wrong"
+      ],
+      [
+        8,
+        "wrong"
+      ],
+      [
+        20,
+        "wrong"
+      ],
+      [
+        21,
+        "wrong"
+      ],
+      [
+        23,
+        "wrong"
+      ],
+      [
+        29,
+        "wrong"
+      ],
+      [
+        30,
+        "wrong"
+      ],
+      [
+        31,
+        "wrong"
+      ],
+      [
+        34,
+        "wrong"
+      ],
+      [
+        35,
+        "wrong"
+      ],
+      [
+        36,
+        "wrong"
+      ],
+      [
+        37,
+        "wrong"
+      ]
+    ]
+  },
+  {
+    "id": "audit",
+    "arm": "guided",
+    "promptHash": "4a36c971cae560eaaa0c2485389936ec0d1a01a2e632c2c0ac70d3c8843930b5",
+    "ms": 12701,
+    "input": 337,
+    "output": 4011,
+    "hit": 0,
+    "finish": "stop",
+    "codeHash": "e0513028d445c173c76c39df29b448045771261967f293918b2d66d79bba62da",
+    "failures": [
+      [
+        1,
+        "TypeError"
+      ],
+      [
+        2,
+        "TypeError"
+      ],
+      [
+        3,
+        "TypeError"
+      ],
+      [
+        5,
+        "TypeError"
+      ],
+      [
+        6,
+        "TypeError"
+      ],
+      [
+        7,
+        "TypeError"
+      ],
+      [
+        9,
+        "TypeError"
+      ],
+      [
+        11,
+        "TypeError"
+      ],
+      [
+        14,
+        "TypeError"
+      ],
+      [
+        15,
+        "TypeError"
+      ],
+      [
+        17,
+        "TypeError"
+      ],
+      [
+        18,
+        "TypeError"
+      ],
+      [
+        19,
+        "TypeError"
+      ],
+      [
+        21,
+        "TypeError"
+      ],
+      [
+        22,
+        "TypeError"
+      ],
+      [
+        23,
+        "TypeError"
+      ],
+      [
+        25,
+        "TypeError"
+      ],
+      [
+        26,
+        "TypeError"
+      ],
+      [
+        29,
+        "TypeError"
+      ],
+      [
+        30,
+        "TypeError"
+      ],
+      [
+        31,
+        "TypeError"
+      ],
+      [
+        32,
+        "TypeError"
+      ],
+      [
+        33,
+        "TypeError"
+      ],
+      [
+        35,
+        "TypeError"
+      ],
+      [
+        36,
+        "TypeError"
+      ]
+    ]
+  },
+  {
+    "id": "balance",
+    "arm": "factor",
+    "promptHash": "e49e970a5d3049e6456d2a4aeed399a75e028e92afe93b1c1910f5f5687f71e9",
+    "ms": 1130,
+    "input": 191,
+    "output": 219,
+    "hit": 0,
+    "finish": "stop",
+    "rules": "function step(r,c,p,hit){\n  if(c===\"C\" && p===\"C\") return false;\n  if(c===\"A\") r[0]++;\n  else if(c===\"B\") r[1]++;\n  else if(c===\"C\") r[2]++;\n  if(p===\"A\" && c===\"B\"){ r[3]++; hit(\"AB\"); }\n  if(p===\"B\" && c===\"C\"){ r[4]++; hit(\"BC\"); }\n  if(p===\"A\" && c===\"B\"){ /* AB counted */ }\n  if(p===\"B\" && c===\"A\"){ r[5]++; }\n  if(p===\"C\" && c===\"B\"){ r[6]++; }\n  if(p===\"A\" && c===\"B\"){ r[7]++; }\n  return true;\n}\nfunction finish(r,p){\n  return r[3]>=1 && r[3]===r[4];\n}",
+    "codeHash": "22c6c3893f9a02205c51b082125b812485acf90487ac463952783c7fc8cbce28",
+    "failures": []
+  },
+  {
+    "id": "checksum",
+    "arm": "factor",
+    "promptHash": "6df1d2cf42c5d55f3f36d8795fa5bc6f72921b5b530a212e60fec871796e1d6c",
+    "ms": 1295,
+    "input": 212,
+    "output": 304,
+    "hit": 0,
+    "finish": "stop",
+    "rules": "function step(r,c,p,hit){\n  const m={A:1,B:2,C:3}[c];\n  if(p===\"A\"&&c===\"A\")return false;\n  r[0]=(2*r[0]+m)%5;\n  if(p===\"A\"&&c===\"B\")hit(\"AB\");\n  if(p===\"B\"&&c===\"C\")hit(\"BC\");\n  if(p===\"C\"&&c===\"A\")hit(\"CA\");\n  if(p===\"A\"&&c===\"B\"&&r[1]===0){r[1]=1;}\n  if(p===\"B\"&&c===\"C\"&&r[1]===1){r[1]=2;}\n  if(p===\"C\"&&c===\"A\"&&r[1]===2){r[1]=0;r[2]++;}\n  if(p===\"B\"&&c===\"C\"&&r[3]===0){r[3]=1;}\n  if(p===\"C\"&&c===\"A\"&&r[3]===1){r[3]=2;}\n  if(p===\"A\"&&c===\"B\"&&r[3]===2){r[3]=0;r[4]++;}\n  return true;\n}\nfunction finish(r,p){\n  return r[0]===2;\n}",
+    "codeHash": "7b2e519aae2c135cc51c2ba21a453c10ca62f4814fab7542e1778850970fa5d1",
+    "failures": []
+  },
+  {
+    "id": "cooldown",
+    "arm": "factor",
+    "promptHash": "be88baa68dbb73ae4b9321f6217127e1278bb215ba9c80f05a61497cd22fe565",
+    "ms": 1411,
+    "input": 186,
+    "output": 253,
+    "hit": 0,
+    "finish": "stop",
+    "rules": "function step(r,c,p,hit){\n  const A=0,B=1,C=2;\n  const ci = c===\"A\"?A:c===\"B\"?B:C;\n  const pi = p===\"\"?-1:p===\"A\"?A:p===\"B\"?B:C;\n  if(ci===C){\n    if(r[0]>0) return false;\n    r[0]=2;\n  } else {\n    if(r[0]>0) r[0]--;\n  }\n  if(pi===A&&ci===B) r[1]^=1;\n  if(pi===B&&ci===A) r[2]++;\n  if(pi===A&&ci===A) r[3]++;\n  if(pi===B&&ci===B) r[4]++;\n  if(pi===C&&ci===A) r[5]++;\n  if(pi===C&&ci===B) r[6]++;\n  if(pi===A&&ci===C) r[7]++;\n  if(hit(\"AB\")) r[1]^=1;\n  return true;\n}\nfunction finish(r,p){\n  return r[1]===1;\n}",
+    "codeHash": "2a55068fb42cec888a051fc74d472b72c9375c6f79e2f2f60396173f60451da0",
+    "failures": [
+      [
+        1,
+        "wrong"
+      ],
+      [
+        2,
+        "wrong"
+      ],
+      [
+        3,
+        "wrong"
+      ],
+      [
+        4,
+        "wrong"
+      ],
+      [
+        5,
+        "wrong"
+      ],
+      [
+        7,
+        "wrong"
+      ],
+      [
+        8,
+        "wrong"
+      ],
+      [
+        9,
+        "wrong"
+      ],
+      [
+        10,
+        "wrong"
+      ],
+      [
+        11,
+        "wrong"
+      ],
+      [
+        12,
+        "wrong"
+      ],
+      [
+        13,
+        "wrong"
+      ],
+      [
+        14,
+        "wrong"
+      ],
+      [
+        15,
+        "wrong"
+      ],
+      [
+        16,
+        "wrong"
+      ],
+      [
+        17,
+        "wrong"
+      ],
+      [
+        18,
+        "wrong"
+      ],
+      [
+        19,
+        "wrong"
+      ],
+      [
+        20,
+        "wrong"
+      ],
+      [
+        22,
+        "wrong"
+      ],
+      [
+        23,
+        "wrong"
+      ],
+      [
+        24,
+        "wrong"
+      ],
+      [
+        25,
+        "wrong"
+      ],
+      [
+        26,
+        "wrong"
+      ],
+      [
+        27,
+        "wrong"
+      ],
+      [
+        28,
+        "wrong"
+      ],
+      [
+        29,
+        "wrong"
+      ],
+      [
+        30,
+        "wrong"
+      ],
+      [
+        31,
+        "wrong"
+      ],
+      [
+        32,
+        "wrong"
+      ],
+      [
+        33,
+        "wrong"
+      ],
+      [
+        34,
+        "wrong"
+      ],
+      [
+        35,
+        "wrong"
+      ],
+      [
+        36,
+        "wrong"
+      ],
+      [
+        37,
+        "wrong"
+      ]
+    ]
+  },
+  {
+    "id": "dispatch",
+    "arm": "factor",
+    "promptHash": "57436cf694412804902ef4521776a734b613a3b81ebcb173c082373c6eb3b455",
+    "ms": 1182,
+    "input": 179,
+    "output": 224,
+    "hit": 0,
+    "finish": "stop",
+    "rules": "function step(r,c,p,hit){\n  const A=0,B=1,C=2;\n  const ci=c===\"A\"?A:c===\"B\"?B:C;\n  const pi=p===\"\"?-1:p===\"A\"?A:p===\"B\"?B:C;\n  if(pi===B&&ci===B)return false;\n  if(ci===A)r[0]++;\n  if(pi===A&&ci===A)r[1]++;\n  if(pi===B&&ci===C)r[2]++;\n  if(pi===C&&ci===B)r[3]++;\n  if(pi!==-1)r[4]++;\n  if(ci===A)r[5]=1;\n  if(pi===B&&ci===C&&hit(\"BC\"))r[6]++;\n  if(pi===A&&ci===A&&hit(\"AA\"))r[7]++;\n  return true;\n}\nfunction finish(r,p){\n  if(r[5]===0)return false;\n  return true;\n}",
+    "codeHash": "854b03023826d0b5144733c473af33092eef92363c47f36809b5cc66c3e44407",
+    "failures": []
+  },
+  {
+    "id": "dispatch",
+    "arm": "guided",
+    "promptHash": "93061252ae19433825735628c03beaf3f4f37189f340ef721e3cc7ba92bf340d",
+    "ms": 14044,
+    "input": 340,
+    "output": 4096,
+    "hit": 0,
+    "finish": "length",
+    "codeHash": "ed2d2e3ca0120db71bf0d3b65235daf9282fe8fc1c6d460c2bf4fc9cd3f5a835",
+    "failures": [
+      [
+        0,
+        "SyntaxError"
+      ],
+      [
+        1,
+        "SyntaxError"
+      ],
+      [
+        2,
+        "SyntaxError"
+      ],
+      [
+        3,
+        "SyntaxError"
+      ],
+      [
+        4,
+        "SyntaxError"
+      ],
+      [
+        5,
+        "SyntaxError"
+      ],
+      [
+        6,
+        "SyntaxError"
+      ],
+      [
+        7,
+        "SyntaxError"
+      ],
+      [
+        8,
+        "SyntaxError"
+      ],
+      [
+        9,
+        "SyntaxError"
+      ],
+      [
+        10,
+        "SyntaxError"
+      ],
+      [
+        11,
+        "SyntaxError"
+      ],
+      [
+        12,
+        "SyntaxError"
+      ],
+      [
+        13,
+        "SyntaxError"
+      ],
+      [
+        14,
+        "SyntaxError"
+      ],
+      [
+        15,
+        "SyntaxError"
+      ],
+      [
+        16,
+        "SyntaxError"
+      ],
+      [
+        17,
+        "SyntaxError"
+      ],
+      [
+        18,
+        "SyntaxError"
+      ],
+      [
+        19,
+        "SyntaxError"
+      ],
+      [
+        20,
+        "SyntaxError"
+      ],
+      [
+        21,
+        "SyntaxError"
+      ],
+      [
+        22,
+        "SyntaxError"
+      ],
+      [
+        23,
+        "SyntaxError"
+      ],
+      [
+        24,
+        "SyntaxError"
+      ],
+      [
+        25,
+        "SyntaxError"
+      ],
+      [
+        26,
+        "SyntaxError"
+      ],
+      [
+        27,
+        "SyntaxError"
+      ],
+      [
+        28,
+        "SyntaxError"
+      ],
+      [
+        29,
+        "SyntaxError"
+      ],
+      [
+        30,
+        "SyntaxError"
+      ],
+      [
+        31,
+        "SyntaxError"
+      ],
+      [
+        32,
+        "SyntaxError"
+      ],
+      [
+        33,
+        "SyntaxError"
+      ],
+      [
+        34,
+        "SyntaxError"
+      ],
+      [
+        35,
+        "SyntaxError"
+      ],
+      [
+        36,
+        "SyntaxError"
+      ],
+      [
+        37,
+        "SyntaxError"
+      ]
+    ]
+  },
+  {
+    "id": "echo",
+    "arm": "factor",
+    "promptHash": "60563ab0f301b514b5f58c3c07c0de1ad8e221ff35a088fabfab1770019c71ea",
+    "ms": 1276,
+    "input": 189,
+    "output": 234,
+    "hit": 0,
+    "finish": "stop",
+    "rules": "function step(r,c,p,hit){\n  const A=0,B=1,C=2;\n  const ci = c===\"A\"?A:c===\"B\"?B:C;\n  const pi = p===\"\"?-1:p===\"A\"?A:p===\"B\"?B:C;\n  if(pi>=0 && ci===pi){\n    r[3]++;\n    if(r[3]>=2) return false;\n  } else {\n    r[3]=0;\n  }\n  if(pi>=0){\n    if(pi===A && ci===B){ r[4]++; hit(\"AB\"); }\n    if(pi===B && ci===A){ r[5]++; hit(\"BA\"); }\n  }\n  if(pi<0){ r[6]=ci; }\n  r[7]=ci;\n  return true;\n}\nfunction finish(r,p){\n  if(p===\"\") return false;\n  const last = p===\"A\"?0:p===\"B\"?1:2;\n  if(r[6]!==last) return false;\n  return true;\n}",
+    "codeHash": "f246e81b72290522085d23609e9de8dead1a2fa81ad4a945cf43fe77e250ecda",
+    "failures": []
+  },
+  {
+    "id": "encoding",
+    "arm": "factor",
+    "promptHash": "991c4ca40890dab652cfdadd0722a29f826270a93fc90f11972425a728c5c4a8",
+    "ms": 1301,
+    "input": 187,
+    "output": 237,
+    "hit": 0,
+    "finish": "stop",
+    "rules": "function step(r,c,p,hit){\n  const A=0,B=1,C=2;\n  const ci = c===\"A\"?A:c===\"B\"?B:C;\n  if(p===\"A\" && c===\"B\"){ r[0]++; }\n  if(p===\"B\" && c===\"A\"){ r[1]++; }\n  if(p===\"A\" && c===\"B\" && hit(\"ABA\")) return false;\n  if(c===\"C\"){ r[2]++; }\n  if(p===\"C\" && c===\"C\"){ r[3]++; }\n  if(p===\"A\" && c===\"B\"){ r[4]++; }\n  if(p===\"B\" && c===\"C\"){ r[5]++; }\n  if(p===\"C\" && c===\"A\"){ r[6]++; }\n  r[7] = (r[7]*3 + ci) % 3;\n  return true;\n}\nfunction finish(r,p){\n  return r[7] === 0;\n}",
+    "codeHash": "ee7468be24ea42dc7e65226090be25e1657939d4d4ef24cbb9f50439f38d94b5",
+    "failures": [
+      [
+        1,
+        "wrong"
+      ],
+      [
+        2,
+        "wrong"
+      ],
+      [
+        3,
+        "wrong"
+      ],
+      [
+        4,
+        "wrong"
+      ],
+      [
+        5,
+        "wrong"
+      ],
+      [
+        6,
+        "wrong"
+      ],
+      [
+        7,
+        "wrong"
+      ],
+      [
+        8,
+        "wrong"
+      ],
+      [
+        9,
+        "wrong"
+      ],
+      [
+        10,
+        "wrong"
+      ],
+      [
+        11,
+        "wrong"
+      ],
+      [
+        12,
+        "wrong"
+      ],
+      [
+        13,
+        "wrong"
+      ],
+      [
+        14,
+        "wrong"
+      ],
+      [
+        15,
+        "wrong"
+      ],
+      [
+        16,
+        "wrong"
+      ],
+      [
+        17,
+        "wrong"
+      ],
+      [
+        18,
+        "wrong"
+      ],
+      [
+        19,
+        "wrong"
+      ],
+      [
+        20,
+        "wrong"
+      ],
+      [
+        22,
+        "wrong"
+      ],
+      [
+        24,
+        "wrong"
+      ],
+      [
+        25,
+        "wrong"
+      ],
+      [
+        26,
+        "wrong"
+      ],
+      [
+        27,
+        "wrong"
+      ],
+      [
+        29,
+        "wrong"
+      ],
+      [
+        32,
+        "wrong"
+      ],
+      [
+        33,
+        "wrong"
+      ],
+      [
+        34,
+        "wrong"
+      ]
+    ]
+  },
+  {
+    "id": "encoding",
+    "arm": "guided",
+    "promptHash": "8fb84a5c3f35c71c5d6047df3665776e42247e5847813ba224e29a943fefb0e4",
+    "ms": 9245,
+    "input": 310,
+    "output": 2832,
+    "hit": 128,
+    "finish": "stop",
+    "codeHash": "ce2910bff1429764f9ee170350b3eb7855561e25b194e86a0a28ce7629b94be5",
+    "failures": [
+      [
+        0,
+        "TypeError"
+      ],
+      [
+        1,
+        "TypeError"
+      ],
+      [
+        2,
+        "TypeError"
+      ],
+      [
+        3,
+        "TypeError"
+      ],
+      [
+        4,
+        "TypeError"
+      ],
+      [
+        5,
+        "TypeError"
+      ],
+      [
+        6,
+        "TypeError"
+      ],
+      [
+        7,
+        "TypeError"
+      ],
+      [
+        8,
+        "TypeError"
+      ],
+      [
+        9,
+        "TypeError"
+      ],
+      [
+        10,
+        "TypeError"
+      ],
+      [
+        11,
+        "TypeError"
+      ],
+      [
+        12,
+        "TypeError"
+      ],
+      [
+        13,
+        "TypeError"
+      ],
+      [
+        14,
+        "TypeError"
+      ],
+      [
+        15,
+        "TypeError"
+      ],
+      [
+        16,
+        "TypeError"
+      ],
+      [
+        17,
+        "TypeError"
+      ],
+      [
+        18,
+        "TypeError"
+      ],
+      [
+        19,
+        "TypeError"
+      ],
+      [
+        20,
+        "TypeError"
+      ],
+      [
+        21,
+        "TypeError"
+      ],
+      [
+        22,
+        "TypeError"
+      ],
+      [
+        23,
+        "TypeError"
+      ],
+      [
+        24,
+        "TypeError"
+      ],
+      [
+        25,
+        "TypeError"
+      ],
+      [
+        26,
+        "TypeError"
+      ],
+      [
+        27,
+        "TypeError"
+      ],
+      [
+        28,
+        "TypeError"
+      ],
+      [
+        29,
+        "TypeError"
+      ],
+      [
+        30,
+        "TypeError"
+      ],
+      [
+        31,
+        "TypeError"
+      ],
+      [
+        32,
+        "TypeError"
+      ],
+      [
+        33,
+        "TypeError"
+      ],
+      [
+        34,
+        "TypeError"
+      ],
+      [
+        35,
+        "TypeError"
+      ],
+      [
+        36,
+        "TypeError"
+      ],
+      [
+        37,
+        "TypeError"
+      ]
+    ]
+  },
+  {
+    "id": "endpoints",
+    "arm": "factor",
+    "promptHash": "2f1197c38a279c2800243ae540945940111e4c3c82291c847375494a0f263ba5",
+    "ms": 1500,
+    "input": 183,
+    "output": 306,
+    "hit": 0,
+    "finish": "stop",
+    "rules": "function step(r,c,p,hit){\n  const A=0,B=1,C=2;\n  const ci = c===\"A\"?A:c===\"B\"?B:C;\n  const pi = p===\"\"?-1:(p===\"A\"?A:p===\"B\"?B:C);\n  if(pi>=0 && pi===ci) return false;\n  if(pi>=0){\n    const w = (ci===A?1:ci===B?2:3);\n    r[0]+=w;\n    r[1]+=1;\n  }\n  if(pi>=0 && ((pi===A&&ci===B)||(pi===B&&ci===A))) r[2]+=1;\n  if(pi>=0 && ((pi===B&&ci===C)||(pi===C&&ci===B))) r[3]+=1;\n  if(pi>=0 && ((pi===A&&ci===C)||(pi===C&&ci===A))) r[4]+=1;\n  if(hit(\"BAC\")) r[5]+=1;\n  if(pi>=0) r[6]+=1;\n  if(pi>=0 && pi!==ci) r[7]+=1;\n  return true;\n}\nfunction finish(r,p){\n  if(p===\"\") return false;\n  if(r[6]===0) return false;\n  return true;\n}",
+    "codeHash": "b5f47a09b1105d9e54513a2ad6c15a82fcce4ecb4bff7042d641500909afefae",
+    "failures": [
+      [
+        1,
+        "wrong"
+      ],
+      [
+        3,
+        "wrong"
+      ],
+      [
+        4,
+        "wrong"
+      ],
+      [
+        5,
+        "wrong"
+      ],
+      [
+        6,
+        "wrong"
+      ],
+      [
+        7,
+        "wrong"
+      ],
+      [
+        10,
+        "wrong"
+      ],
+      [
+        11,
+        "wrong"
+      ],
+      [
+        13,
+        "wrong"
+      ],
+      [
+        14,
+        "wrong"
+      ],
+      [
+        15,
+        "wrong"
+      ],
+      [
+        16,
+        "wrong"
+      ],
+      [
+        18,
+        "wrong"
+      ],
+      [
+        22,
+        "wrong"
+      ],
+      [
+        24,
+        "wrong"
+      ],
+      [
+        25,
+        "wrong"
+      ],
+      [
+        26,
+        "wrong"
+      ],
+      [
+        27,
+        "wrong"
+      ],
+      [
+        28,
+        "wrong"
+      ],
+      [
+        29,
+        "wrong"
+      ],
+      [
+        30,
+        "wrong"
+      ],
+      [
+        31,
+        "wrong"
+      ],
+      [
+        32,
+        "wrong"
+      ],
+      [
+        33,
+        "wrong"
+      ],
+      [
+        34,
+        "wrong"
+      ]
+    ]
+  },
+  {
+    "id": "endpoints",
+    "arm": "guided",
+    "promptHash": "8a5407484672c6cedc1f43aebf0a88c21cf4444834e5147f478192bd2446d900",
+    "ms": 14020,
+    "input": 344,
+    "output": 4096,
+    "hit": 0,
+    "finish": "length",
+    "codeHash": "94ab5ee49cb00c875bba655dd2337c458ae81c4005820ab65c1c6c4188b5f51b",
+    "failures": [
+      [
+        0,
+        "SyntaxError"
+      ],
+      [
+        1,
+        "SyntaxError"
+      ],
+      [
+        2,
+        "SyntaxError"
+      ],
+      [
+        3,
+        "SyntaxError"
+      ],
+      [
+        4,
+        "SyntaxError"
+      ],
+      [
+        5,
+        "SyntaxError"
+      ],
+      [
+        6,
+        "SyntaxError"
+      ],
+      [
+        7,
+        "SyntaxError"
+      ],
+      [
+        8,
+        "SyntaxError"
+      ],
+      [
+        9,
+        "SyntaxError"
+      ],
+      [
+        10,
+        "SyntaxError"
+      ],
+      [
+        11,
+        "SyntaxError"
+      ],
+      [
+        12,
+        "SyntaxError"
+      ],
+      [
+        13,
+        "SyntaxError"
+      ],
+      [
+        14,
+        "SyntaxError"
+      ],
+      [
+        15,
+        "SyntaxError"
+      ],
+      [
+        16,
+        "SyntaxError"
+      ],
+      [
+        17,
+        "SyntaxError"
+      ],
+      [
+        18,
+        "SyntaxError"
+      ],
+      [
+        19,
+        "SyntaxError"
+      ],
+      [
+        20,
+        "SyntaxError"
+      ],
+      [
+        21,
+        "SyntaxError"
+      ],
+      [
+        22,
+        "SyntaxError"
+      ],
+      [
+        23,
+        "SyntaxError"
+      ],
+      [
+        24,
+        "SyntaxError"
+      ],
+      [
+        25,
+        "SyntaxError"
+      ],
+      [
+        26,
+        "SyntaxError"
+      ],
+      [
+        27,
+        "SyntaxError"
+      ],
+      [
+        28,
+        "SyntaxError"
+      ],
+      [
+        29,
+        "SyntaxError"
+      ],
+      [
+        30,
+        "SyntaxError"
+      ],
+      [
+        31,
+        "SyntaxError"
+      ],
+      [
+        32,
+        "SyntaxError"
+      ],
+      [
+        33,
+        "SyntaxError"
+      ],
+      [
+        34,
+        "SyntaxError"
+      ],
+      [
+        35,
+        "SyntaxError"
+      ],
+      [
+        36,
+        "SyntaxError"
+      ],
+      [
+        37,
+        "SyntaxError"
+      ]
+    ]
+  },
+  {
+    "id": "inventory",
+    "arm": "factor",
+    "promptHash": "4ffca394f1ac2bcd321eb096f593267ad8cda80e07f29ead48cce1436aeaf4ed",
+    "ms": 1203,
+    "input": 199,
+    "output": 212,
+    "hit": 0,
+    "finish": "stop",
+    "rules": "function step(r,c,p,hit){\n  const A=0,B=1,C=2;\n  if(c===\"A\"){ if(r[0]>=3) return false; r[0]++; }\n  else if(c===\"B\"){ if(r[0]<=0) return false; r[0]--; }\n  if(c===\"C\"){ if(p===\"A\") r[3]=1; }\n  if(c===\"B\"&&p===\"B\") r[4]++;\n  if(c===\"A\"&&p===\"C\") r[5]=1;\n  if(c===\"B\"&&p===\"A\") r[6]=1;\n  if(c===\"C\"&&p===\"B\") r[7]=1;\n  return true;\n}\nfunction finish(r,p){\n  if(r[0]!==0) return false;\n  if(r[3]!==1) return false;\n  return true;\n}",
+    "codeHash": "6308c41e639170cdc1b3aea8ff21b3eef0af18187e6ce93d08ece25294bb6cca",
+    "failures": []
+  },
+  {
+    "id": "islands",
+    "arm": "factor",
+    "promptHash": "e1dbdf0454158868b4e1eac0502b9318412d4c8459a65115f0abf57cf116c786",
+    "ms": 1499,
+    "input": 186,
+    "output": 334,
+    "hit": 0,
+    "finish": "stop",
+    "rules": "function step(r,c,p,hit){\n  const A=0,B=1,C=2;\n  const ci = c==='A'?A:c==='B'?B:C;\n  const pi = p===''?-1:p==='A'?A:p==='B'?B:C;\n  if(ci===B){\n    if(pi===-1) return false;\n    if(pi===C) return false;\n  }\n  if(ci===C){\n    if(pi===B){\n      if(hit(\"BC\")){\n        r[3]++;\n      }\n    }\n  }\n  if(ci===B){\n    if(pi===B){\n      if(hit(\"BB\")){\n        r[4]++;\n      }\n    }\n  }\n  if(ci===A){\n    if(pi===C){\n      if(hit(\"CA\")){\n        r[5]++;\n      }\n    }\n  }\n  if(ci===B){\n    if(pi===C){\n      if(hit(\"CB\")){\n        r[6]++;\n      }\n    }\n  }\n  if(ci===A){\n    if(pi===B){\n      if(hit(\"BA\")){\n        r[7]++;\n      }\n    }\n  }\n  if(ci===B){\n    r[0]++;\n  }\n  if(ci===C){\n    r[1]++;\n  }\n  if(ci===A){\n    r[2]++;\n  }\n  return true;\n}\nfunction finish(r,p){\n  if(r[0]===0) return false;\n  return true;\n}",
+    "codeHash": "e7e7ba7e89d299b65f620ebcab0512c5e555d236b35b2df395e357194979ab06",
+    "failures": []
+  },
+  {
+    "id": "islands",
+    "arm": "guided",
+    "promptHash": "ae86a05116abb7ec8ae3084bde7f2ce3ae0977978d75d7cea96abafef1839ee8",
+    "ms": 9005,
+    "input": 309,
+    "output": 2573,
+    "hit": 128,
+    "finish": "stop",
+    "codeHash": "cc837f9f123f5360f9eb48e528a75c3cf3e8bceddf670173455ce821fd129cfa",
+    "failures": [
+      [
+        0,
+        "TypeError"
+      ],
+      [
+        1,
+        "TypeError"
+      ],
+      [
+        2,
+        "TypeError"
+      ],
+      [
+        3,
+        "TypeError"
+      ],
+      [
+        4,
+        "TypeError"
+      ],
+      [
+        5,
+        "TypeError"
+      ],
+      [
+        6,
+        "TypeError"
+      ],
+      [
+        7,
+        "TypeError"
+      ],
+      [
+        8,
+        "TypeError"
+      ],
+      [
+        9,
+        "TypeError"
+      ],
+      [
+        10,
+        "TypeError"
+      ],
+      [
+        11,
+        "TypeError"
+      ],
+      [
+        12,
+        "TypeError"
+      ],
+      [
+        13,
+        "TypeError"
+      ],
+      [
+        14,
+        "TypeError"
+      ],
+      [
+        15,
+        "TypeError"
+      ],
+      [
+        16,
+        "TypeError"
+      ],
+      [
+        17,
+        "TypeError"
+      ],
+      [
+        18,
+        "TypeError"
+      ],
+      [
+        19,
+        "TypeError"
+      ],
+      [
+        20,
+        "TypeError"
+      ],
+      [
+        21,
+        "TypeError"
+      ],
+      [
+        22,
+        "TypeError"
+      ],
+      [
+        23,
+        "TypeError"
+      ],
+      [
+        24,
+        "TypeError"
+      ],
+      [
+        25,
+        "TypeError"
+      ],
+      [
+        26,
+        "TypeError"
+      ],
+      [
+        27,
+        "TypeError"
+      ],
+      [
+        28,
+        "TypeError"
+      ],
+      [
+        29,
+        "TypeError"
+      ],
+      [
+        30,
+        "TypeError"
+      ],
+      [
+        31,
+        "TypeError"
+      ],
+      [
+        32,
+        "TypeError"
+      ],
+      [
+        33,
+        "TypeError"
+      ],
+      [
+        34,
+        "TypeError"
+      ],
+      [
+        35,
+        "TypeError"
+      ],
+      [
+        36,
+        "TypeError"
+      ],
+      [
+        37,
+        "TypeError"
+      ]
+    ]
+  },
+  {
+    "id": "markers",
+    "arm": "factor",
+    "promptHash": "9e3622a5e5fe4a7d970673d13ae42e90805fffb87f509e8b7b02569edce28e54",
+    "ms": 1456,
+    "input": 180,
+    "output": 319,
+    "hit": 0,
+    "finish": "stop",
+    "rules": "function step(r,c,p,hit){\n  const A=0,B=1,C=2;\n  const ci = c===\"A\"?A:c===\"B\"?B:C;\n  const pi = p===\"\"?-1:p===\"A\"?A:p===\"B\"?B:C;\n  if(ci===B && pi===B) return false;\n  if(ci===A && pi===C){\n    if(hit(\"CAA\")) return false;\n  }\n  if(ci===C && pi===A){\n    if(hit(\"ACAC\")) return false;\n  }\n  if(ci===A && pi===C){\n    r[0]=1;\n  }\n  if(ci===C && pi===A){\n    r[1]=1;\n  }\n  if(ci===A && pi===-1){\n    r[2]=1;\n  }\n  if(ci===C && pi===-1){\n    r[3]=1;\n  }\n  if(ci===A && pi===A){\n    r[4]=1;\n  }\n  if(ci===C && pi===C){\n    r[5]=1;\n  }\n  if(ci===B){\n    r[6]=1;\n  }\n  if(ci===A && pi===B){\n    r[7]=1;\n  }\n  return true;\n}\nfunction finish(r,p){\n  if(r[0]===0 && r[1]===0) return false;\n  return true;\n}",
+    "codeHash": "e37dfc7a1e6f994fe1d77487faf1fea1fdf1962af0ca0b7bb235e7d9f37e44fe",
+    "failures": [
+      [
+        1,
+        "wrong"
+      ],
+      [
+        7,
+        "wrong"
+      ],
+      [
+        12,
+        "wrong"
+      ],
+      [
+        14,
+        "wrong"
+      ],
+      [
+        16,
+        "wrong"
+      ],
+      [
+        23,
+        "wrong"
+      ],
+      [
+        27,
+        "wrong"
+      ],
+      [
+        33,
+        "wrong"
+      ]
+    ]
+  },
+  {
+    "id": "markers",
+    "arm": "guided",
+    "promptHash": "8b8c0e4352c900b1700e276eb7e3f5fb0ce23c766fdb4c1e53b2d1ed78567a55",
+    "ms": 7809,
+    "input": 303,
+    "output": 2471,
+    "hit": 128,
+    "finish": "stop",
+    "codeHash": "52fc09f6ad2feb07bdd9af010357f7240b05f2d76d79e0588ec307a45127aaf3",
+    "failures": [
+      [
+        1,
+        "wrong"
+      ],
+      [
+        2,
+        "wrong"
+      ],
+      [
+        3,
+        "wrong"
+      ],
+      [
+        4,
+        "wrong"
+      ],
+      [
+        5,
+        "wrong"
+      ],
+      [
+        6,
+        "wrong"
+      ],
+      [
+        7,
+        "wrong"
+      ],
+      [
+        8,
+        "wrong"
+      ],
+      [
+        9,
+        "wrong"
+      ],
+      [
+        10,
+        "wrong"
+      ],
+      [
+        11,
+        "wrong"
+      ],
+      [
+        12,
+        "wrong"
+      ],
+      [
+        13,
+        "wrong"
+      ],
+      [
+        14,
+        "wrong"
+      ],
+      [
+        15,
+        "wrong"
+      ],
+      [
+        16,
+        "wrong"
+      ],
+      [
+        17,
+        "wrong"
+      ],
+      [
+        18,
+        "wrong"
+      ],
+      [
+        19,
+        "wrong"
+      ],
+      [
+        20,
+        "wrong"
+      ],
+      [
+        22,
+        "wrong"
+      ],
+      [
+        23,
+        "wrong"
+      ],
+      [
+        24,
+        "wrong"
+      ],
+      [
+        25,
+        "wrong"
+      ],
+      [
+        27,
+        "wrong"
+      ],
+      [
+        28,
+        "wrong"
+      ],
+      [
+        29,
+        "wrong"
+      ],
+      [
+        30,
+        "wrong"
+      ],
+      [
+        31,
+        "wrong"
+      ],
+      [
+        32,
+        "wrong"
+      ],
+      [
+        33,
+        "wrong"
+      ],
+      [
+        34,
+        "wrong"
+      ],
+      [
+        35,
+        "wrong"
+      ],
+      [
+        36,
+        "wrong"
+      ],
+      [
+        37,
+        "wrong"
+      ]
+    ]
+  },
+  {
+    "id": "paragraph",
+    "arm": "factor",
+    "promptHash": "86dc720ffd857227419bc7d13ed2a1a88b936b757a5dbcd757f9171d22f88f8c",
+    "ms": 4681,
+    "input": 191,
+    "output": 2048,
+    "hit": 0,
+    "finish": "length",
+    "rules": "function step(r,c,p,hit){\n  const A=0,B=1,C=2;\n  const ci = c===\"A\"?A:c===\"B\"?B:C;\n  const pi = p===\"\"?-1:p===\"A\"?A:p===\"B\"?B:C;\n  if(ci===A && pi===A && r[6]===1) return false;\n  if(ci===A && pi===A){ r[6]=1; } else { r[6]=0; }\n  if(ci===C){\n    if(r[0]%2!==0) return false;\n    r[0]=0;\n    r[1]++;\n  } else if(ci===B){\n    r[0]++;\n  }\n  if(ci===A && pi===B && r[2]===1){ r[3]++; r[2]=0; } else { r[2]=0; }\n  if(ci===B && pi===A){ r[2]=1; }\n  if(ci===A && pi===B && r[4]===1){ r[5]++; r[4]=0; } else { r[4]=0; }\n  if(ci===B && pi===A){ r[4]=1; }\n  if(ci===A && pi===B && r[7]===1){ r[8]++; r[7]=0; } else { r[7]=0; }\n  if(ci===B && pi===A){ r[7]=1; }\n  if(ci===A && pi===B && r[9]===1){ r[10]++; r[9]=0; } else { r[9]=0; }\n  if(ci===B && pi===A){ r[9]=1; }\n  if(ci===A && pi===B && r[11]===1){ r[12]++; r[11]=0; } else { r[11]=0; }\n  if(ci===B && pi===A){ r[11]=1; }\n  if(ci===A && pi===B && r[13]===1){ r[14]++; r[13]=0; } else { r[13]=0; }\n  if(ci===B && pi===A){ r[13]=1; }\n  if(ci===A && pi===B && r[15]===1){ r[16]++; r[15]=0; } else { r[15]=0; }\n  if(ci===B && pi===A){ r[15]=1; }\n  if(ci===A && pi===B && r[17]===1){ r[18]++; r[17]=0; } else { r[17]=0; }\n  if(ci===B && pi===A){ r[17]=1; }\n  if(ci===A && pi===B && r[19]===1){ r[20]++; r[19]=0; } else { r[19]=0; }\n  if(ci===B && pi===A){ r[19]=1; }\n  if(ci===A && pi===B && r[21]===1){ r[22]++; r[21]=0; } else { r[21]=0; }\n  if(ci===B && pi===A){ r[21]=1; }\n  if(ci===A && pi===B && r[23]===1){ r[24]++; r[23]=0; } else { r[23]=0; }\n  if(ci===B && pi===A){ r[23]=1; }\n  if(ci===A && pi===B && r[25]===1){ r[26]++; r[25]=0; } else { r[25]=0; }\n  if(ci===B && pi===A){ r[25]=1; }\n  if(ci===A && pi===B && r[27]===1){ r[28]++; r[27]=0; } else { r[27]=0; }\n  if(ci===B && pi===A){ r[27]=1; }\n  if(ci===A && pi===B && r[29]===1){ r[30]++; r[29]=0; } else { r[29]=0; }\n  if(ci===B && pi===A){ r[29]=1; }\n  if(ci===A && pi===B && r[31]===1){ r[32]++; r[31]=0; } else { r[31]=0; }\n  if(ci===B && pi===A){ r[31]=1; }\n  if(ci===A && pi===B && r[33]===1){ r[34]++; r[33]=0; } else { r[33]=0; }\n  if(ci===B && pi===A){ r[33]=1; }\n  if(ci===A && pi===B && r[35]===1){ r[36]++; r[35]=0; } else { r[35]=0; }\n  if(ci===B && pi===A){ r[35]=1; }\n  if(ci===A && pi===B && r[37]===1){ r[38]++; r[37]=0; } else { r[37]=0; }\n  if(ci===B && pi===A){ r[37]=1; }\n  if(ci===A && pi===B && r[39]===1){ r[40]++; r[39]=0; } else { r[39]=0; }\n  if(ci===B && pi===A){ r[39]=1; }\n  if(ci===A && pi===B && r[41]===1){ r[42]++; r[41]=0; } else { r[41]=0; }\n  if(ci===B && pi===A){ r[41]=1; }\n  if(ci===A && pi===B && r[43]===1){ r[44]++; r[43]=0; } else { r[43]=0; }\n  if(ci===B && pi===A){ r[43]=1; }\n  if(ci===A && pi===B && r[45]===1){ r[46]++; r[45]=0; } else { r[45]=0; }\n  if(ci===B && pi===A){ r[45]=1; }\n  if(ci===A && pi===B && r[47]===1){ r[48]++; r[47]=0; } else { r[47]=0; }\n  if(ci===B && pi===A){ r[47]=1; }\n  if(ci===A && pi===B && r[49]===1){ r[50]++; r[49]=0; } else { r[49]=0; }\n  if(ci===B && pi===A){ r[49]=1; }\n  if(ci===A && pi===B && r[51]===1){ r[52]++; r[51]=0; } else { r[51]=0; }\n  if(ci===B && pi===A){ r[51]=1; }\n  if(ci===A && pi===B && r[53]===1){ r[54]++; r[53]=0; } else { r[53]=0; }\n  if(ci===B && pi===A){ r[53]=1; }\n  if(ci===A && pi===B && r[55]===1){ r[56]++; r[55]=0; } else { r[55]=0; }\n  if(ci===B && pi===A){ r[55]=1; }\n  if(ci===A && pi===B && r[57]===1){ r[58]++; r[57]=0; } else { r[57]=0; }\n  if(ci===B && pi===A){ r[57]=1; }\n  if(ci===A && pi===B && r[59]===1){ r[60]++; r[59]=0; } else { r[59]=0; }\n  if(ci===B && pi===A){ r[59]=1; }\n  if(ci===A && pi===B && r[61]===1){ r[62]++; r[61]=0; } else { r[61]=0; }\n  if(ci===B && pi===A){ r[61]=1; }\n  if(ci===A && pi===B && r[63]===1){ r[64]++; r[63]=0; } else { r[63]=0; }\n  if(ci===B && pi===A){ r[63]=1; }\n  if(ci===A && pi===B && r[65]===1){ r[66]++; r[65]=0; } else { r[65]=0; }\n  if(ci===B && pi===A){ r[65]=1; }\n  if(ci===A && pi===B && r[67]===1){ r[68]++; r[67]=0; } else { r[67]=0; }\n  if(ci===B && pi===A){ r[67]=1; }\n  if(ci===",
+    "error": "Expected step and finish",
+    "codeHash": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+    "failures": [
+      [
+        0,
+        "ReferenceError"
+      ],
+      [
+        1,
+        "ReferenceError"
+      ],
+      [
+        2,
+        "ReferenceError"
+      ],
+      [
+        3,
+        "ReferenceError"
+      ],
+      [
+        4,
+        "ReferenceError"
+      ],
+      [
+        5,
+        "ReferenceError"
+      ],
+      [
+        6,
+        "ReferenceError"
+      ],
+      [
+        7,
+        "ReferenceError"
+      ],
+      [
+        8,
+        "ReferenceError"
+      ],
+      [
+        9,
+        "ReferenceError"
+      ],
+      [
+        10,
+        "ReferenceError"
+      ],
+      [
+        11,
+        "ReferenceError"
+      ],
+      [
+        12,
+        "ReferenceError"
+      ],
+      [
+        13,
+        "ReferenceError"
+      ],
+      [
+        14,
+        "ReferenceError"
+      ],
+      [
+        15,
+        "ReferenceError"
+      ],
+      [
+        16,
+        "ReferenceError"
+      ],
+      [
+        17,
+        "ReferenceError"
+      ],
+      [
+        18,
+        "ReferenceError"
+      ],
+      [
+        19,
+        "ReferenceError"
+      ],
+      [
+        20,
+        "ReferenceError"
+      ],
+      [
+        21,
+        "ReferenceError"
+      ],
+      [
+        22,
+        "ReferenceError"
+      ],
+      [
+        23,
+        "ReferenceError"
+      ],
+      [
+        24,
+        "ReferenceError"
+      ],
+      [
+        25,
+        "ReferenceError"
+      ],
+      [
+        26,
+        "ReferenceError"
+      ],
+      [
+        27,
+        "ReferenceError"
+      ],
+      [
+        28,
+        "ReferenceError"
+      ],
+      [
+        29,
+        "ReferenceError"
+      ],
+      [
+        30,
+        "ReferenceError"
+      ],
+      [
+        31,
+        "ReferenceError"
+      ],
+      [
+        32,
+        "ReferenceError"
+      ],
+      [
+        33,
+        "ReferenceError"
+      ],
+      [
+        34,
+        "ReferenceError"
+      ],
+      [
+        35,
+        "ReferenceError"
+      ],
+      [
+        36,
+        "ReferenceError"
+      ],
+      [
+        37,
+        "ReferenceError"
+      ]
+    ]
+  },
+  {
+    "id": "rebate",
+    "arm": "factor",
+    "promptHash": "e63ca1c02f020d3998c8113961126f55ec6698437ef8293466e06bff8e4effd2",
+    "ms": 994,
+    "input": 190,
+    "output": 141,
+    "hit": 0,
+    "finish": "stop",
+    "rules": "function step(r,c,p,hit){\n  if(c===\"C\"&&p===\"C\")return false;\n  if(c===\"A\")r[0]++;\n  if(c===\"B\")r[1]++;\n  if(c===\"C\")r[2]++;\n  if(hit(\"AB\"))r[3]++;\n  if(hit(\"BA\"))r[4]++;\n  if(hit(\"ABA\"))r[5]++;\n  if(hit(\"BAB\"))r[6]++;\n  r[7]++;\n  return true;\n}\nfunction finish(r,p){\n  if(r[0]%3!==1)return false;\n  return true;\n}",
+    "codeHash": "3cf2cd574575f6b5a0a6dd2bad096dd84856defe7f7a9c7bb2a333f87d3ade93",
+    "failures": []
+  },
+  {
+    "id": "switch",
+    "arm": "factor",
+    "promptHash": "1da189207a41a7ce89683baedbf2d375f848dec5be17f82c9f86d3067df27785",
+    "ms": 4671,
+    "input": 187,
+    "output": 2048,
+    "hit": 0,
+    "finish": "length",
+    "rules": "function step(r,c,p,hit){\n  const A=0,B=1,C=2;\n  const ci = c===\"A\"?A:c===\"B\"?B:C;\n  const pi = p===\"\"?-1:p===\"A\"?A:p===\"B\"?B:C;\n  if(ci===B && pi!==A) return false;\n  if(ci===C && pi===A && hit(\"AC\")){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && r[3]===1 && hit(\"AC\")){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && hit(\"CAC\")) return false;\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && hit(\"CAC\")) return false;\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && hit(\"CAC\")) return false;\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && hit(\"CAC\")) return false;\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && hit(\"CAC\")) return false;\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && hit(\"CAC\")) return false;\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && hit(\"CAC\")) return false;\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && hit(\"CAC\")) return false;\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && hit(\"CAC\")) return false;\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && hit(\"CAC\")) return false;\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && hit(\"CAC\")) return false;\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && hit(\"CAC\")) return false;\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && hit(\"CAC\")) return false;\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && hit(\"CAC\")) return false;\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && hit(\"CAC\")) return false;\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && hit(\"CAC\")) return false;\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && hit(\"CAC\")) return false;\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && hit(\"CAC\")) return false;\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && hit(\"CAC\")) return false;\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && hit(\"CAC\")) return false;\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && hit(\"CAC\")) return false;\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && hit(\"CAC\")) return false;\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && hit(\"CAC\")) return false;\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && hit(\"CAC\")) return false;\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && hit(\"CAC\")) return false;\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && hit(\"CAC\")) return false;\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && hit(\"CAC\")) return false;\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && hit(\"CAC\")) return false;\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && hit(\"CAC\")) return false;\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && hit(\"CAC\")) return false;\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && hit(\"CAC\")) return false;\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && hit(\"CAC\")) return false;\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && hit(\"CAC\")) return false;\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && hit(\"CAC\")) return false;\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && hit(\"CAC\")) return false;\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && hit(\"CAC\")) return false;\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && hit(\"CAC\")) return false;\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && hit(\"CAC\")) return false;\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && hit(\"CAC\")) return false;\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && hit(\"CAC\")) return false;\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && hit(\"CAC\")) return false;\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && hit(\"CAC\")) return false;\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C && pi===A && hit(\"CAC\")) return false;\n  if(ci===C && pi===A){\n    if(hit(\"CAC\")) return false;\n  }\n  if(ci===C &&",
+    "error": "Expected step and finish",
+    "codeHash": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+    "failures": [
+      [
+        0,
+        "ReferenceError"
+      ],
+      [
+        1,
+        "ReferenceError"
+      ],
+      [
+        2,
+        "ReferenceError"
+      ],
+      [
+        3,
+        "ReferenceError"
+      ],
+      [
+        4,
+        "ReferenceError"
+      ],
+      [
+        5,
+        "ReferenceError"
+      ],
+      [
+        6,
+        "ReferenceError"
+      ],
+      [
+        7,
+        "ReferenceError"
+      ],
+      [
+        8,
+        "ReferenceError"
+      ],
+      [
+        9,
+        "ReferenceError"
+      ],
+      [
+        10,
+        "ReferenceError"
+      ],
+      [
+        11,
+        "ReferenceError"
+      ],
+      [
+        12,
+        "ReferenceError"
+      ],
+      [
+        13,
+        "ReferenceError"
+      ],
+      [
+        14,
+        "ReferenceError"
+      ],
+      [
+        15,
+        "ReferenceError"
+      ],
+      [
+        16,
+        "ReferenceError"
+      ],
+      [
+        17,
+        "ReferenceError"
+      ],
+      [
+        18,
+        "ReferenceError"
+      ],
+      [
+        19,
+        "ReferenceError"
+      ],
+      [
+        20,
+        "ReferenceError"
+      ],
+      [
+        21,
+        "ReferenceError"
+      ],
+      [
+        22,
+        "ReferenceError"
+      ],
+      [
+        23,
+        "ReferenceError"
+      ],
+      [
+        24,
+        "ReferenceError"
+      ],
+      [
+        25,
+        "ReferenceError"
+      ],
+      [
+        26,
+        "ReferenceError"
+      ],
+      [
+        27,
+        "ReferenceError"
+      ],
+      [
+        28,
+        "ReferenceError"
+      ],
+      [
+        29,
+        "ReferenceError"
+      ],
+      [
+        30,
+        "ReferenceError"
+      ],
+      [
+        31,
+        "ReferenceError"
+      ],
+      [
+        32,
+        "ReferenceError"
+      ],
+      [
+        33,
+        "ReferenceError"
+      ],
+      [
+        34,
+        "ReferenceError"
+      ],
+      [
+        35,
+        "ReferenceError"
+      ],
+      [
+        36,
+        "ReferenceError"
+      ],
+      [
+        37,
+        "ReferenceError"
+      ]
+    ]
+  },
+  {
+    "id": "tiles",
+    "arm": "factor",
+    "promptHash": "a8ba3023c4e41a96dc25f51e6cb97b76e6a95a728eb332feae82e6b22ad1de15",
+    "ms": 1686,
+    "input": 191,
+    "output": 451,
+    "hit": 0,
+    "finish": "stop",
+    "rules": "function step(r,c,p,hit){\n  const A=0,B=1,C=2;\n  const ci=c===\"A\"?A:c===\"B\"?B:C;\n  if(ci===C&&p===\"C\")return false;\n  if(p===\"A\"&&c===\"B\")hit(\"AB\");\n  if(p===\"B\"&&c===\"A\")hit(\"BA\");\n  if(p===\"A\"&&c===\"A\")hit(\"AA\");\n  if(p===\"B\"&&c===\"B\")hit(\"BB\");\n  if(p===\"C\"&&c===\"A\")hit(\"CA\");\n  if(p===\"C\"&&c===\"B\")hit(\"CB\");\n  if(p===\"A\"&&c===\"C\")hit(\"AC\");\n  if(p===\"B\"&&c===\"C\")hit(\"BC\");\n  if(p===\"C\"&&c===\"C\")hit(\"CC\");\n  if(p===\"A\"&&c===\"B\"&&r[0]>=1)r[1]++;\n  if(p===\"B\"&&c===\"A\"&&r[0]>=2)r[2]++;\n  if(p===\"A\"&&c===\"B\"&&r[0]>=3)r[3]++;\n  if(p===\"B\"&&c===\"A\"&&r[0]>=4)r[4]++;\n  if(p===\"A\"&&c===\"B\"&&r[0]>=5)r[5]++;\n  if(p===\"B\"&&c===\"A\"&&r[0]>=6)r[6]++;\n  if(p===\"A\"&&c===\"B\"&&r[0]>=7)r[7]++;\n  r[0]++;\n  return true;\n}\nfunction finish(r,p){\n  return r[1]>=1&&r[2]>=1&&r[3]>=1&&r[4]>=1&&r[5]>=1&&r[6]>=1&&r[7]>=1;\n}",
+    "codeHash": "6f877453745450ddc52febf332696489f10670df41c34a4ae82aff378038bb12",
+    "failures": [
+      [
+        1,
+        "wrong"
+      ],
+      [
+        2,
+        "wrong"
+      ],
+      [
+        3,
+        "wrong"
+      ],
+      [
+        5,
+        "wrong"
+      ],
+      [
+        7,
+        "wrong"
+      ],
+      [
+        8,
+        "wrong"
+      ],
+      [
+        10,
+        "wrong"
+      ],
+      [
+        12,
+        "wrong"
+      ],
+      [
+        13,
+        "wrong"
+      ],
+      [
+        15,
+        "wrong"
+      ],
+      [
+        16,
+        "wrong"
+      ],
+      [
+        17,
+        "wrong"
+      ],
+      [
+        18,
+        "wrong"
+      ],
+      [
+        19,
+        "wrong"
+      ],
+      [
+        20,
+        "wrong"
+      ],
+      [
+        22,
+        "wrong"
+      ],
+      [
+        23,
+        "wrong"
+      ],
+      [
+        25,
+        "wrong"
+      ],
+      [
+        26,
+        "wrong"
+      ],
+      [
+        27,
+        "wrong"
+      ],
+      [
+        28,
+        "wrong"
+      ],
+      [
+        29,
+        "wrong"
+      ],
+      [
+        30,
+        "wrong"
+      ],
+      [
+        31,
+        "wrong"
+      ],
+      [
+        32,
+        "wrong"
+      ],
+      [
+        33,
+        "wrong"
+      ],
+      [
+        34,
+        "wrong"
+      ]
+    ]
+  },
+  {
+    "id": "turns",
+    "arm": "factor",
+    "promptHash": "5d831d5753e73db22c8c230649e1327f0134c1b45f4dca076778a895d391c4cb",
+    "ms": 1042,
+    "input": 187,
+    "output": 130,
+    "hit": 0,
+    "finish": "stop",
+    "rules": "function step(r,c,p,hit){\n  const idx=c.charCodeAt(0)-65;\n  if(p===\"C\"&&c===\"A\")return false;\n  if(p!==\"\"){\n    const pidx=p.charCodeAt(0)-65;\n    if(pidx!==idx){\n      r[0]++;\n      if(r[0]>2)return false;\n    }\n  }\n  if(p===\"B\"&&c===\"B\")r[1]++;\n  r[2]++;\n  return true;\n}\nfunction finish(r,p){\n  return r[0]===2;\n}",
+    "codeHash": "4a5c431b4f8ab23b38200a29f3583024181cce376ea1d22d6f7a2b539a6a4f5a",
+    "failures": []
+  },
+  {
+    "id": "vouchers",
+    "arm": "factor",
+    "promptHash": "c8b14995339ade8e2c6830889a04f121b35900ab575aecfa5cd92f9dbbea130c",
+    "ms": 1725,
+    "input": 202,
+    "output": 453,
+    "hit": 0,
+    "finish": "stop",
+    "rules": "function step(r,c,p,hit){\n  if(c===\"A\"){\n    if(p===\"C\"){r[0]++;if(r[0]>3)return false;}\n    if(p===\"A\"){r[1]++;}\n    if(p===\"B\"){r[2]++;}\n    if(p===\"\"){r[3]++;}\n    if(hit(\"AB\")){r[4]++;}\n    if(hit(\"BA\")){r[5]++;}\n    if(hit(\"AC\")){r[6]++;}\n    if(hit(\"CA\")){r[7]++;}\n    return true;\n  }\n  if(c===\"B\"){\n    if(r[8]===0)return false;\n    r[8]=0;\n    r[9]++;\n    if(p===\"A\"){r[10]++;}\n    if(p===\"C\"){r[11]++;}\n    if(p===\"B\"){r[12]++;}\n    if(p===\"\"){r[13]++;}\n    if(hit(\"AB\")){r[4]++;}\n    if(hit(\"BA\")){r[5]++;}\n    if(hit(\"BC\")){r[14]++;}\n    if(hit(\"CB\")){r[15]++;}\n    return true;\n  }\n  if(c===\"C\"){\n    r[8]=1;\n    if(p===\"A\"){r[16]++;}\n    if(p===\"C\"){r[17]++;}\n    if(p===\"B\"){r[18]++;}\n    if(p===\"\"){r[19]++;}\n    if(hit(\"AC\")){r[6]++;}\n    if(hit(\"CA\")){r[7]++;}\n    if(hit(\"BC\")){r[14]++;}\n    if(hit(\"CB\")){r[15]++;}\n    return true;\n  }\n  return false;\n}\nfunction finish(r,p){\n  return r[8]===0 && r[9]>0;\n}",
+    "codeHash": "841cbc29f0679896d5eebf6d4d527d8d0ef99fb73c5d68f950af00c42ba9b559",
+    "failures": [
+      [
+        1,
+        "invalid output"
+      ],
+      [
+        2,
+        "invalid output"
+      ],
+      [
+        3,
+        "invalid output"
+      ],
+      [
+        4,
+        "invalid output"
+      ],
+      [
+        5,
+        "invalid output"
+      ],
+      [
+        6,
+        "invalid output"
+      ],
+      [
+        7,
+        "invalid output"
+      ],
+      [
+        8,
+        "invalid output"
+      ],
+      [
+        9,
+        "invalid output"
+      ],
+      [
+        10,
+        "invalid output"
+      ],
+      [
+        11,
+        "invalid output"
+      ],
+      [
+        12,
+        "invalid output"
+      ],
+      [
+        13,
+        "invalid output"
+      ],
+      [
+        14,
+        "invalid output"
+      ],
+      [
+        15,
+        "invalid output"
+      ],
+      [
+        16,
+        "invalid output"
+      ],
+      [
+        17,
+        "invalid output"
+      ],
+      [
+        18,
+        "invalid output"
+      ],
+      [
+        19,
+        "invalid output"
+      ],
+      [
+        20,
+        "invalid output"
+      ],
+      [
+        21,
+        "invalid output"
+      ],
+      [
+        22,
+        "invalid output"
+      ],
+      [
+        23,
+        "invalid output"
+      ],
+      [
+        24,
+        "invalid output"
+      ],
+      [
+        25,
+        "invalid output"
+      ],
+      [
+        26,
+        "invalid output"
+      ],
+      [
+        27,
+        "invalid output"
+      ],
+      [
+        28,
+        "invalid output"
+      ],
+      [
+        29,
+        "invalid output"
+      ],
+      [
+        30,
+        "invalid output"
+      ],
+      [
+        31,
+        "invalid output"
+      ],
+      [
+        32,
+        "invalid output"
+      ],
+      [
+        33,
+        "invalid output"
+      ],
+      [
+        34,
+        "invalid output"
+      ],
+      [
+        35,
+        "invalid output"
+      ],
+      [
+        36,
+        "invalid output"
+      ],
+      [
+        37,
+        "invalid output"
+      ]
+    ]
+  }
+]

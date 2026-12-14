@@ -1,0 +1,121 @@
+{
+  "kind": "synthetic root localization only",
+  "seed": 20261214,
+  "results": [
+    {
+      "dist": "shared",
+      "policy": "fixed",
+      "tasks": 250,
+      "found": 150,
+      "work": 596
+    },
+    {
+      "dist": "shared",
+      "policy": "cheap",
+      "tasks": 250,
+      "found": 150,
+      "work": 596
+    },
+    {
+      "dist": "shared",
+      "policy": "frontier",
+      "tasks": 250,
+      "found": 250,
+      "work": 250
+    },
+    {
+      "dist": "uniform",
+      "policy": "fixed",
+      "tasks": 250,
+      "found": 148,
+      "work": 596
+    },
+    {
+      "dist": "uniform",
+      "policy": "cheap",
+      "tasks": 250,
+      "found": 148,
+      "work": 596
+    },
+    {
+      "dist": "uniform",
+      "policy": "frontier",
+      "tasks": 250,
+      "found": 162,
+      "work": 592
+    },
+    {
+      "dist": "leaf",
+      "policy": "fixed",
+      "tasks": 250,
+      "found": 157,
+      "work": 587
+    },
+    {
+      "dist": "leaf",
+      "policy": "cheap",
+      "tasks": 250,
+      "found": 157,
+      "work": 587
+    },
+    {
+      "dist": "leaf",
+      "policy": "frontier",
+      "tasks": 250,
+      "found": 113,
+      "work": 686
+    },
+    {
+      "dist": "shuffled-cost",
+      "policy": "fixed",
+      "tasks": 250,
+      "found": 37,
+      "work": 347
+    },
+    {
+      "dist": "shuffled-cost",
+      "policy": "cheap",
+      "tasks": 250,
+      "found": 70,
+      "work": 514
+    },
+    {
+      "dist": "shuffled-cost",
+      "policy": "frontier",
+      "tasks": 250,
+      "found": 133,
+      "work": 298
+    },
+    {
+      "dist": "relevant-alert",
+      "policy": "frontier",
+      "tasks": 250,
+      "found": 193,
+      "work": 639
+    },
+    {
+      "dist": "relevant-alert",
+      "policy": "focused",
+      "tasks": 250,
+      "found": 199,
+      "work": 491
+    },
+    {
+      "dist": "misleading-alert",
+      "policy": "frontier",
+      "tasks": 250,
+      "found": 74,
+      "work": 714
+    },
+    {
+      "dist": "misleading-alert",
+      "policy": "focused",
+      "tasks": 250,
+      "found": 70,
+      "work": 722
+    }
+  ],
+  "elapsedMs": 109,
+  "peakRSSKiB": 45564,
+  "node": "v20.20.2"
+}

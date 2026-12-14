@@ -1,0 +1,506 @@
+[
+  {
+    "id": "billing",
+    "arm": "base",
+    "calls": 1,
+    "input": 116,
+    "output": 537,
+    "hit": 0,
+    "ms": 2099,
+    "hidden": 28,
+    "attempts": [
+      {
+        "sha256": "3ee1d94169c9f28f4bdda6760e1c15fc00c96f5b05a0d10e19c6d0c3dfb9ceb8",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 0,
+    "publicFailed": 0,
+    "ok": true,
+    "hint": ""
+  },
+  {
+    "id": "billing",
+    "arm": "omni",
+    "calls": 1,
+    "input": 167,
+    "output": 525,
+    "hit": 0,
+    "ms": 1957,
+    "hidden": 28,
+    "attempts": [
+      {
+        "sha256": "d89e3f61396cd26851aa67984b3b700abf919e8a7a17370c3a5d742173d9a5a0",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 0,
+    "publicFailed": 0,
+    "ok": true,
+    "hint": "Represent exact quantities as scaled integers and delay rounding. Contrast: Derive quotient and remainder explicitly. Check negative ties and overflow. Discriminate with rounding before vs after aggregation. Verify explicit requirements and unrelated regressions. Respect requested output format."
+  },
+  {
+    "id": "build",
+    "arm": "base",
+    "calls": 1,
+    "input": 147,
+    "output": 496,
+    "hit": 0,
+    "ms": 1841,
+    "hidden": 30,
+    "attempts": [
+      {
+        "sha256": "ed73d9278c483ae96a600945125eb3cb87c51e9fc743561fa18dcb480674ec49",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 0,
+    "publicFailed": 0,
+    "ok": true,
+    "hint": ""
+  },
+  {
+    "id": "build",
+    "arm": "omni",
+    "calls": 1,
+    "input": 202,
+    "output": 345,
+    "hit": 0,
+    "ms": 1516,
+    "hidden": 30,
+    "attempts": [
+      {
+        "sha256": "059f26d38d5458bb810b34c7009fa7b5ede84bae756248683a0822a950190ef4",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 0,
+    "publicFailed": 0,
+    "ok": true,
+    "hint": "Model dependencies explicitly. Separate active-path nodes from completed nodes. Contrast: Work from prerequisites with a frontier. Account for disconnected nodes and residual cycles. Discriminate with shared ancestor vs true cycle. Verify explicit requirements and unrelated regressions. Respect requested output format."
+  },
+  {
+    "id": "cache",
+    "arm": "base",
+    "calls": 1,
+    "input": 174,
+    "output": 297,
+    "hit": 0,
+    "ms": 1303,
+    "hidden": 26,
+    "attempts": [
+      {
+        "sha256": "4d7e23a7c1b1a14df86ea0ba404c802f7455152a7a8017713372cde26d0f7d01",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 0,
+    "publicFailed": 0,
+    "ok": true,
+    "hint": ""
+  },
+  {
+    "id": "cache",
+    "arm": "omni",
+    "calls": 1,
+    "input": 239,
+    "output": 274,
+    "hit": 0,
+    "ms": 1157,
+    "hidden": 26,
+    "attempts": [
+      {
+        "sha256": "e3d554bbdc1e9afa3554d4d379262be0c463575b55d6dd8f9f4d1778b7341cca",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 0,
+    "publicFailed": 0,
+    "ok": true,
+    "hint": "Simulate one event at a time. Define state before and after each transition and tie. Contrast: Reconstruct from an event log. Invalidate outdated entries by identity or version. Discriminate with duplicate update vs expiration at the same instant. Verify explicit requirements and unrelated regressions. Respect requested output format."
+  },
+  {
+    "id": "diff",
+    "arm": "base",
+    "calls": 1,
+    "input": 135,
+    "output": 409,
+    "hit": 0,
+    "ms": 1527,
+    "hidden": 36,
+    "attempts": [
+      {
+        "sha256": "a68755105dcf72aa70293d70e48b44b2d465a9289a10d5182a282288c8e12dd0",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 0,
+    "publicFailed": 0,
+    "ok": true,
+    "hint": ""
+  },
+  {
+    "id": "diff",
+    "arm": "omni",
+    "calls": 1,
+    "input": 196,
+    "output": 487,
+    "hit": 0,
+    "ms": 1739,
+    "hidden": 36,
+    "attempts": [
+      {
+        "sha256": "d6f16c56546409863579ce4d7a07279933ff1b37afedd82752a666abecd9542d",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 0,
+    "publicFailed": 0,
+    "ok": true,
+    "hint": "Define subproblems and keep the full tie-break objective when comparing transitions. Contrast: Use a small exhaustive reference to check the recurrence and reconstruction in original order. Discriminate with two equal objective values reached through different prefixes. Verify explicit requirements and unrelated regressions. Respect requested output format."
+  },
+  {
+    "id": "jobs",
+    "arm": "base",
+    "calls": 1,
+    "input": 128,
+    "output": 748,
+    "hit": 0,
+    "ms": 2498,
+    "hidden": 26,
+    "attempts": [
+      {
+        "sha256": "c131e38e91346b01a25c3b6c76a4731a9ff80840aec03d26c9a16d9348515f61",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 0,
+    "publicFailed": 0,
+    "ok": true,
+    "hint": ""
+  },
+  {
+    "id": "jobs",
+    "arm": "omni",
+    "calls": 1,
+    "input": 189,
+    "output": 799,
+    "hit": 0,
+    "ms": 2566,
+    "hidden": 26,
+    "attempts": [
+      {
+        "sha256": "b05cb38c7855ad81b28a3bf2542c1c837755faf4d9dc4c317cde4e80985ce389",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 5,
+    "publicFailed": 0,
+    "ok": false,
+    "hint": "Define subproblems and keep the full tie-break objective when comparing transitions. Contrast: Use a small exhaustive reference to check the recurrence and reconstruction in original order. Discriminate with two equal objective values reached through different prefixes. Verify explicit requirements and unrelated regressions. Respect requested output format."
+  },
+  {
+    "id": "limiter",
+    "arm": "base",
+    "calls": 1,
+    "input": 133,
+    "output": 167,
+    "hit": 0,
+    "ms": 967,
+    "hidden": 25,
+    "attempts": [
+      {
+        "sha256": "98e6c999c1692fbc596f056fd91b17a8fce1e46329f7aabeaf228ccbcfac212e",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 0,
+    "publicFailed": 0,
+    "ok": true,
+    "hint": ""
+  },
+  {
+    "id": "limiter",
+    "arm": "omni",
+    "calls": 1,
+    "input": 198,
+    "output": 158,
+    "hit": 0,
+    "ms": 1010,
+    "hidden": 25,
+    "attempts": [
+      {
+        "sha256": "7e9555459edb5630565c97c950c3fdd3fff599e7efc6332af14534e85ae8400b",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 0,
+    "publicFailed": 0,
+    "ok": true,
+    "hint": "Simulate one event at a time. Define state before and after each transition and tie. Contrast: Reconstruct from an event log. Invalidate outdated entries by identity or version. Discriminate with duplicate update vs expiration at the same instant. Verify explicit requirements and unrelated regressions. Respect requested output format."
+  },
+  {
+    "id": "overlap",
+    "arm": "base",
+    "calls": 1,
+    "input": 126,
+    "output": 323,
+    "hit": 0,
+    "ms": 1289,
+    "hidden": 35,
+    "attempts": [
+      {
+        "sha256": "6349f38b4fe12f3d8f812c6c8859458b8715465349f2c62afe5d95ac31fb8246",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 0,
+    "publicFailed": 0,
+    "ok": true,
+    "hint": ""
+  },
+  {
+    "id": "overlap",
+    "arm": "omni",
+    "calls": 1,
+    "input": 183,
+    "output": 465,
+    "hit": 0,
+    "ms": 1697,
+    "hidden": 35,
+    "attempts": [
+      {
+        "sha256": "ee3087957196fcad678259629389b4ce894352b9a1da10dad100c0b995e8c823",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 0,
+    "publicFailed": 0,
+    "ok": true,
+    "hint": "Specify endpoint inclusion and sort event ties consistently. Preserve nesting via a running frontier. Contrast: Partition by distinct boundaries and evaluate one elementary span at a time. Discriminate with touching vs nested ranges. Verify explicit requirements and unrelated regressions. Respect requested output format."
+  },
+  {
+    "id": "parser",
+    "arm": "base",
+    "calls": 1,
+    "input": 129,
+    "output": 208,
+    "hit": 0,
+    "ms": 1107,
+    "hidden": 45,
+    "attempts": [
+      {
+        "sha256": "4865984a7cb05d88ac663000f89933717e194d0130b014fa5d26a4bc2c61da0f",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 0,
+    "publicFailed": 0,
+    "ok": true,
+    "hint": ""
+  },
+  {
+    "id": "parser",
+    "arm": "omni",
+    "calls": 1,
+    "input": 193,
+    "output": 214,
+    "hit": 0,
+    "ms": 1143,
+    "hidden": 45,
+    "attempts": [
+      {
+        "sha256": "dddd161c42dce1f69cf2567cdf7d5e64e3ffa3d2625506cc7f7667c2254625e4",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 0,
+    "publicFailed": 0,
+    "ok": true,
+    "hint": "Track lexical state, escapes and pending delimiters, including the final flush. Contrast: Scan with an explicit cursor and lookahead. Distinguish literal data from separators. Discriminate with escaped delimiter vs real separator at EOF. Verify explicit requirements and unrelated regressions. Respect requested output format."
+  },
+  {
+    "id": "ranking",
+    "arm": "base",
+    "calls": 1,
+    "input": 120,
+    "output": 197,
+    "hit": 0,
+    "ms": 1131,
+    "hidden": 28,
+    "attempts": [
+      {
+        "sha256": "82badd5960ee7c2bc851aecda652def0ece9023e6416a7f9ba7c59fc07c7fb44",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 0,
+    "publicFailed": 0,
+    "ok": true,
+    "hint": ""
+  },
+  {
+    "id": "ranking",
+    "arm": "omni",
+    "calls": 1,
+    "input": 184,
+    "output": 286,
+    "hit": 0,
+    "ms": 1247,
+    "hidden": 28,
+    "attempts": [
+      {
+        "sha256": "f6c7a671ab44b58366dc144c6e16f034838302d342881290dae9dcd87098ca5d",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 7,
+    "publicFailed": 0,
+    "ok": false,
+    "hint": "Group by a lossless key. Preserve multiplicity, original position and required tie order. Contrast: Use a reference scan and explicit comparator. Distinguish absent values from zero. Discriminate with duplicate keys vs distinct records with equal values. Verify explicit requirements and unrelated regressions. Respect requested output format."
+  },
+  {
+    "id": "routing",
+    "arm": "base",
+    "calls": 1,
+    "input": 131,
+    "output": 1134,
+    "hit": 0,
+    "ms": 3397,
+    "hidden": 28,
+    "attempts": [
+      {
+        "sha256": "522ef85f62953beb0e2071de9846d44e0dd1f06e7717da77e8ed6e73bf28f729",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 0,
+    "publicFailed": 0,
+    "ok": true,
+    "hint": ""
+  },
+  {
+    "id": "routing",
+    "arm": "omni",
+    "calls": 1,
+    "input": 196,
+    "output": 1420,
+    "hit": 0,
+    "ms": 4224,
+    "hidden": 28,
+    "attempts": [
+      {
+        "sha256": "3060b8c1a38d369a1e6982cf2499c32171f249becf717094ae9d6be927bed979",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 0,
+    "publicFailed": 0,
+    "ok": true,
+    "hint": "Compare the complete route objective including tie rules at every relaxation. Ignore stale states. Contrast: Use a bounded edge-count dynamic program as an independent reference. Preserve parallel alternatives. Discriminate with equal costs with different path lengths or names. Verify explicit requirements and unrelated regressions. Respect requested output format."
+  },
+  {
+    "id": "transactions",
+    "arm": "base",
+    "calls": 1,
+    "input": 151,
+    "output": 188,
+    "hit": 0,
+    "ms": 1126,
+    "hidden": 32,
+    "attempts": [
+      {
+        "sha256": "34bef479e50eba4b841729a21ee26cc3cf1f08e60bf0b5d63768ad6e11a369ae",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 0,
+    "publicFailed": 0,
+    "ok": true,
+    "hint": ""
+  },
+  {
+    "id": "transactions",
+    "arm": "omni",
+    "calls": 1,
+    "input": 216,
+    "output": 195,
+    "hit": 0,
+    "ms": 1046,
+    "hidden": 32,
+    "attempts": [
+      {
+        "sha256": "e74b954aa0ed44ea59f190fa73efcdfefeb76235c4d95dc61a1003318e65afc4",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 0,
+    "publicFailed": 0,
+    "ok": true,
+    "hint": "Simulate one event at a time. Define state before and after each transition and tie. Contrast: Reconstruct from an event log. Invalidate outdated entries by identity or version. Discriminate with duplicate update vs expiration at the same instant. Verify explicit requirements and unrelated regressions. Respect requested output format."
+  },
+  {
+    "id": "window",
+    "arm": "base",
+    "calls": 1,
+    "input": 107,
+    "output": 312,
+    "hit": 0,
+    "ms": 1338,
+    "hidden": 34,
+    "attempts": [
+      {
+        "sha256": "9abf31f6d2c466aa7e46eaad5301f284896c23eaaee296f87d0daf593e7b5a8c",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 0,
+    "publicFailed": 0,
+    "ok": true,
+    "hint": ""
+  },
+  {
+    "id": "window",
+    "arm": "omni",
+    "calls": 1,
+    "input": 171,
+    "output": 333,
+    "hit": 0,
+    "ms": 1410,
+    "hidden": 34,
+    "attempts": [
+      {
+        "sha256": "166ebb6551b755ebfd0e38d4fad00381ea8a5b903a3710ce8150f1f876db29ba",
+        "finish": "stop",
+        "publicFailed": 0
+      }
+    ],
+    "failed": 0,
+    "publicFailed": 0,
+    "ok": true,
+    "hint": "Track lexical state, escapes and pending delimiters, including the final flush. Contrast: Scan with an explicit cursor and lookahead. Distinguish literal data from separators. Discriminate with escaped delimiter vs real separator at EOF. Verify explicit requirements and unrelated regressions. Respect requested output format."
+  }
+]

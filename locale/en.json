@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "OMNIREASON",
+    "description": "Generate JavaScript for constrained paths, compare hypotheses and check regressions. Use /omni smart. Review generated source before use."
+  }
+}
