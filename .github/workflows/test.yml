@@ -31,3 +31,12 @@ jobs:
           diff dist/SHA256SUMS.txt repeat/SHA256SUMS.txt
           cd dist
           sha256sum --check SHA256SUMS.txt
+      - name: Upload verified release packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: OMNIREASON-v0.5.0-release
+          path: |
+            dist/OMNIREASON_PLUGIN.zip
+            dist/OMNIREASON_RELEASE.zip
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
