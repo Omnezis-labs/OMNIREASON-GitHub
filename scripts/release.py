@@ -86,37 +86,3 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, default=root.parent)
     build(parser.parse_args().out)
-, '  [Quick start](#install-on-windows) · [Русский](README.ru.md)', plugin_readme, flags=re.M)
-    plugin['README.md'] = (plugin_readme + '\n').encode()
-    ru = files['README.ru.md'].decode().split('## Разработка\n')[0]
-    ru = ru.replace('[интерактивный пример](demo.html)', 'интерактивный пример demo.html')
-    plugin['README.ru.md'] = ru.rstrip().encode() + b'\n'
-    validate(files)
-    validate(plugin)
-    out.mkdir(parents=True, exist_ok=True)
-    sums = []
-    for label, content in [('RELEASE', files), ('PLUGIN', plugin)]:
-        path = out / ('OMNIREASON_' + label + '.zip')
-        temp = path.with_suffix('.zip.tmp')
-        with ZipFile(temp, 'w') as archive:
-            for name in sorted(content):
-                entry = ZipInfo('OMNIREASON/' + name, (2026, 12, 14, 0, 0, 0))
-                entry.create_system = 3
-                entry.external_attr = 0o100644 << 16
-                archive.writestr(entry, content[name], compress_type=ZIP_DEFLATED, compresslevel=9)
-        with ZipFile(temp) as archive:
-            if archive.testzip() is not None or len(archive.namelist()) != len(content):
-                raise ValueError('Archive integrity check failed')
-            for name, data in content.items():
-                if archive.read('OMNIREASON/' + name) != data:
-                    raise ValueError(f'Mismatched bytes for {name}')
-        temp.replace(path)
-        sums.append(sha256(path.read_bytes()).hexdigest() + '  ' + path.name)
-    (out / 'SHA256SUMS.txt').write_bytes(('\n'.join(sums)+'\n').encode())
-    print(*sums, sep='\n')
-
-
-if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--out', type=Path, default=root.parent)
-    build(parser.parse_args().out)
