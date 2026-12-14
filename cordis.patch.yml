@@ -1,0 +1,4 @@
+- insert:
+    - id: omnireason
+      name: '@omnireason/dsh'
+      config: {}

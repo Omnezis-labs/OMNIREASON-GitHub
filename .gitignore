@@ -1,0 +1,15 @@
+node_modules/
+*.tgz
+*.zip
+.env*
+*.log
+.DS_Store
+coverage/
+private-runs/
+
+__pycache__/
+*.pyc
+dist/
+repeat/
+SHA256SUMS.txt
+*.zip.tmp
