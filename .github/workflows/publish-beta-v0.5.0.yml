@@ -1,0 +1,73 @@
+name: Publish verified OMNIREASON v0.5.0 beta
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-beta-v0.5.0.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    concurrency: omnireason-release-v0-5-0
+    steps:
+      - name: Download packages from successful offline checks
+        uses: actions/download-artifact@v4
+        with:
+          name: OMNIREASON-v0.5.0-release
+          run-id: 49243067679
+          github-token: ${{ github.token }}
+          path: dist
+      - name: Verify package checksums
+        working-directory: dist
+        run: sha256sum --check SHA256SUMS.txt
+      - name: Publish beta release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view v0.5.0 >/dev/null 2>&1; then
+            echo "Release already exists; no changes made."
+            exit 0
+          fi
+          cat > /tmp/omnireason-notes.md <<'NOTES'
+          ## OMNIREASON v0.5.0 — First Public Beta
+
+          **Local reasoning tools for DeepSeek Harness, developed by Omnezis Labs.**
+
+          OMNIREASON provides specialized computational tools to complement language model reasoning.
+
+          ### Features
+          - Local fault diagnosis and test selection.
+          - Boolean constraint verification.
+          - Regression detection and patch comparison.
+          - Constrained JavaScript synthesis.
+          - Four reasoning modes: FAST, SMART, DEEP and MAX.
+          - Session checkpoints and strategy tracking.
+          - English and Russian documentation.
+          - Interactive offline demonstration.
+
+          ### Installation
+          Download `OMNIREASON_PLUGIN.zip`, extract it, and add the plugin through DeepSeek Harness. See the repository README for detailed instructions.
+
+          ### Experimental status
+          OMNIREASON is an experimental beta. Reported improvements apply to specific structured tasks and do not establish general reasoning improvements or parity with flagship models.
+
+          All offline CI jobs passed for the release commit on Windows and Linux with Node.js 20 and 24, including archive reproducibility checks. These are not live-model evaluations.
+
+          Community feedback, reproducible benchmarks and contributions are welcome.
+
+          **License:** MIT
+
+          Developed by Omnezis Labs.
+          NOTES
+          gh release create v0.5.0 dist/OMNIREASON_PLUGIN.zip dist/OMNIREASON_RELEASE.zip dist/SHA256SUMS.txt \
+            --target af1eb84c37af1ab548df5936ea894e540218e4e9 \
+            --title "OMNIREASON v0.5.0 — Experimental Beta" \
+            --notes-file /tmp/omnireason-notes.md --prerelease
