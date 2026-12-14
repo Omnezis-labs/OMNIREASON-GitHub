@@ -1,14 +1,39 @@
-# OMNIREASON
+<div align="center">
+  <img src="assets/omnireason-banner.svg" alt="OMNIREASON — local reasoning tools for DeepSeek Harness" width="100%">
 
-**Local reasoning tools for DeepSeek Harness** · v0.5.0 beta · [Русский](README.ru.md) · [MIT](LICENSE)
+  # OMNIREASON
+
+  **Give model reasoning a local, verifiable toolkit.**
+
+  ![Version](https://img.shields.io/badge/version-0.5.0-60e6cf?style=flat-square&labelColor=111e35)
+  ![Status](https://img.shields.io/badge/status-experimental%20beta-ffb258?style=flat-square&labelColor=111e35)
+  [![License: MIT](https://img.shields.io/badge/license-MIT-60e6cf?style=flat-square&labelColor=111e35)](LICENSE)
+  ![Runtime](https://img.shields.io/badge/runtime-DeepSeek%20Harness-8195b8?style=flat-square&labelColor=111e35)
+
+  [Quick start](#install-on-windows) · [Offline demo](#try-it-locally) · [Capabilities](#what-it-can-do) · [Experiments](#what-the-experiments-found) · [Русский](README.ru.md)
+</div>
+
+---
+
+## What is OMNIREASON?
 
 When two tests fail, which check would distinguish the possible causes? OMNIREASON can answer that question locally. It also compares candidate patches against a baseline, checks small Boolean formulas and generates JavaScript for two constrained optimization problems.
 
-The plugin is off by default. It has no runtime dependencies outside Harness, makes no direct API calls and never executes generated source. Ordinary model turns and tool follow-ups can still incur provider charges.
+| Fault isolation | Regression review | Constrained synthesis |
+| :--- | :--- | :--- |
+| Find candidate explanations and select a distinguishing test. | Compare flat TAP 13 reports and identify new passes or regressions. | Separate scoring and validity rules in two predefined optimization formats. |
+
+The plugin is **off by default**. It has no runtime dependencies outside Harness, makes no direct API calls and never executes generated source. Ordinary model turns and tool follow-ups can still incur provider charges.
+
+> [!NOTE]
+> **Experimental beta:** this is a specialized local reasoning toolkit, not a replacement model or evidence of flagship-level general intelligence.
+
+> [!IMPORTANT]
+> **Repository upload incomplete:** the current checkout contains the main source files and offline demo, but `docs/`, `locale/`, `test/`, `scripts/` and `bench/` are missing. Restore the original folders before distributing this checkout as a complete release. The experiments below are reported by the project; they have not been independently rerun here.
 
 ## Install on Windows
 
-1. Extract `OMNIREASON_PLUGIN.zip` to a permanent folder. If using the source release, the repository root also works. To check a download in PowerShell, compare `Get-FileHash .\OMNIREASON_PLUGIN.zip -Algorithm SHA256` with the corresponding entry in `SHA256SUMS.txt`.
+1. Extract `OMNIREASON_PLUGIN.zip` to a permanent folder. If using a complete source release, the repository root also works. The current GitHub upload is incomplete; use a complete local bundle until the missing folders are restored. To check a download in PowerShell, compare `Get-FileHash .\OMNIREASON_PLUGIN.zip -Algorithm SHA256` with the corresponding entry in `SHA256SUMS.txt`.
 2. In DeepSeek Harness, open **Plugins → Add plugin** and select the directory containing `package.json` and `cordis.patch.yml`. Confirm **@omnireason/dsh**. Restart if prompted.
 3. In a new session, send `/omni demo` as a command. It runs a local diagnosis without enabling the plugin or contacting a model.
 4. Send `/omni smart` to enable the tool in this session. Check `/omni status` to see the current budget.
@@ -43,7 +68,7 @@ The unique minimum explanation is **Cache**. This assumes a test fails exactly w
 
 Open [demo.html](demo.html) from the extracted **source** archive in a browser. No server, API key or install is required. Change **Parse** from *Untested* to *Pass*, then *Fail*. The page runs the same diagnosis function as the plugin. GitHub displays the HTML source, so download the file to interact with it.
 
-![Offline demo showing two possible faults and the Parse test that distinguishes them](docs/preview.png)
+
 
 ## What it can do
 
@@ -56,9 +81,11 @@ Open [demo.html](demo.html) from the extracted **source** archive in a browser. 
 | Record a verified result | `/omni learn pass` or `/omni learn fail` | A bounded history of strategy outcomes |
 | Generate a solver | `/omni synth slots max any Maximize total weight plus 5 per ABA. Forbid BB.` | A two-step workflow for generating reviewable JS |
 
-[Command guide](docs/GUIDE.md) · [Data handling and trust](SECURITY.md) · [Release history](CHANGELOG.md)
+[Data handling and trust](SECURITY.md) · [Release history](CHANGELOG.md) · [Full Russian guide](README.ru.md)
 
 ## What the experiments found
+
+![Specialized synthesis experiment: development and additional sets](assets/benchmark-synthesis.svg)
 
 A task passed only if the generated program passed **all 38 checks**. These were synthetic tasks with a known interface. The specialized system supplies a search algorithm, so the model only needs to implement local rules.
 
@@ -70,11 +97,11 @@ A task passed only if the generated program passed **all 38 checks**. These were
 
 The final design was developed after inspecting failures on the first 12 tasks. Six further tasks used new rules within the same two formats. The comparison measures a specialized system. It does not establish a general coding improvement. In a separate coding pilot, broad advice **reduced** success from 22/24 to 18/24. SMART now withholds that advice by default.
 
-[English methods and results](docs/RESULTS.md) · [Detailed synthesis report in Russian](docs/SYNTHESIS.md) · [Coding study in Russian](docs/CODING.md)
+[Research report (Russian)](FINAL_RESEARCH_REPORT.md). The detailed methods and results files (`docs/RESULTS.md`, `docs/SYNTHESIS.md`, `docs/CODING.md`) are not yet present in this repository upload.
 
 ## Develop and verify
 
-Use Node.js 20.20+ or 24. No npm install is needed for the plugin, unit tests or offline demo.
+These commands apply to the **complete source distribution**; the current GitHub upload lacks `scripts/`, `test/` and `bench/`, so the test and release commands cannot run from this checkout yet. Use Node.js 20.20+ or 24. No npm install is needed for the plugin, unit tests or offline demo.
 
 ```sh
 npm run demo
@@ -88,3 +115,13 @@ The release script uses Python 3.10+ and writes two ZIP files and `SHA256SUMS.tx
 [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
 
 Independent experimental project. No affiliation with DeepSeek.
+
+---
+
+<div align="center">
+
+**OMNIREASON · Omnezis Labs**
+
+[Русский](README.ru.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT](LICENSE)
+
+</div>
