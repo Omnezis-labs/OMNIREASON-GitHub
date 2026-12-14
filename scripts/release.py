@@ -52,7 +52,8 @@ def build(out):
     files = collect(source)
     plugin = {name: files[name] for name in runtime + branding}
     plugin_readme = files['README.md'].decode().split('## Try it locally')[0].strip()
-    plugin_readme = re.sub(r'^  \[Quick start\].*
+    plugin_readme = '\n'.join('  [Quick start](#install-on-windows) · [Русский](README.ru.md)' if line.startswith('  [Quick start]') else line for line in plugin_readme.splitlines())
+    plugin['README.md'] = (plugin_readme + '\n').encode()
     ru = files['README.ru.md'].decode().split('## Разработка\n')[0]
     ru = ru.replace('[интерактивный пример](demo.html)', 'интерактивный пример demo.html')
     plugin['README.ru.md'] = ru.rstrip().encode() + b'\n'
